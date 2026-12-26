@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">googleVis</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,14 +74,15 @@ and Diego de Castillo</h4>
         <div class="abstract">
       <p class="abstract">Abstract</p>
       The googleVis package provides an interface between R and the
-      Google Charts API. Google Charts offer interactive charts which
+      Google Charts API. Google Charts offers interactive charts that
       can be embedded into web pages. The functions of the googleVis
       package allow the user to visualise data stored in R data frames
       with Google Charts without uploading the data to Google. The
-      output of a googleVis function is HTML code that contains the data
+      output of a googleVis function is HTML code containing the data
       and references to JavaScript functions hosted by Google. googleVis
       makes use of the internal R HTTP server to display the output
-      locally. A modern browser with an Internet connection.
+      locally. A modern browser with an internet connection is required
+      to view the charts.
     </div>
     
 <!--
@@ -100,27 +101,25 @@ $('.title').css('color', 'darkred')
 <div class="section level3">
 <h3 id="motivation">Motivation<a class="anchor" aria-label="anchor" href="#motivation"></a>
 </h3>
-<p>In 2006 Hans Rosling gave an inspiring talk at TED <span class="citation">(Rosling 2006)</span> about social and economic
-developments in the world over the past 50 years, which challenged the
-views and perceptions of many listeners. Rosling had used extensive data
-analysis to reach his conclusions. To visualise his <a href="https://embed.ted.com/talks/lang/en/hans_rosling_the_best_stats_you_ve_ever_seen" class="external-link">talk</a>,
+<p>In 2006, Hans Rosling gave an inspiring talk at TED <span class="citation">(Rosling 2006)</span> about global social and economic
+developments over the past 50 years, challenging the views and
+perceptions of many listeners. Rosling used extensive data analysis to
+reach his conclusions. To illustrate his <a href="https://embed.ted.com/talks/lang/en/hans_rosling_the_best_stats_you_ve_ever_seen" class="external-link">talk</a>,
 he and his team at Gapminder <span class="citation">(Foundation
-2010)</span> had developed animated bubble charts, aka motion
+2010)</span> developed animated bubble charts, also known as motion
 charts.</p>
 <p>Rosling’s <a href="https://embed.ted.com/talks/lang/en/hans_rosling_the_best_stats_you_ve_ever_seen" class="external-link">presentation</a>
-popularised the idea and use of interactive charts. One year later the
-software behind Gapminder was bought by Google and integrated as motion
-charts into their Google Charts API <span class="citation">(Inc.
-2012a)</span>, formerly known as Google Visualisation API.</p>
-<p>In 2010 Sebastián Pérez Saaibi <span class="citation">(Saaibi
-2010)</span> presented at the R/Rmetrics Workshop on Computational
-Finance and Financial Engineering, the idea to use Google motion charts
-to visualise R output with the <em><a href="https://CRAN.R-project.org/package=R.rsp" class="external-link">R.rsp</a></em> package
+popularised the idea and use of interactive charts. One year later, the
+software behind Gapminder was acquired by Google and integrated as
+motion charts into the Google Charts API <span class="citation">(Inc.
+2012a)</span>, formerly known as the Google Visualisation API.</p>
+<p>In 2010, at the R/Rmetrics Workshop on Computational Finance and
+Financial Engineering, Sebastián Pérez Saaibi <span class="citation">(Saaibi 2010)</span> presented the idea of using Google
+motion charts to visualise R output with the <em><a href="https://CRAN.R-project.org/package=R.rsp" class="external-link">R.rsp</a></em> package
 <span class="citation">(Bengtsson 2012)</span>.</p>
-<p>Inspired by those talks and the desire to use interactive data
-visualisation tools to foster the dialogue between data analysts and
-others the authors of this vignette started the development of the
-<em><a href="https://CRAN.R-project.org/package=googleVis" class="external-link">googleVis</a></em>
+<p>Inspired by these talks and the desire to use interactive data
+visualisation tools to foster dialogue between data analysts and others,
+the authors of this vignette began developing the <em><a href="https://CRAN.R-project.org/package=googleVis" class="external-link">googleVis</a></em>
 package <span class="citation">(Gesmann and Castillo 2011)</span> in
 August 2010.</p>
 <div class="section level4">
@@ -128,20 +127,19 @@ August 2010.</p>
 </h4>
 <p>The Google Charts API <span class="citation">(Inc. 2012a)</span>
 allows users to create interactive charts as part of Google documents,
-spreadsheets and web pages. In this text, we will focus on the usage of
-the API as part of web pages.</p>
+spreadsheets and web pages. In this vignette, we focus on using the API
+within web pages.</p>
 <p>The Google Public Data Explorer <span class="citation">(Inc.
-2012c)</span> provides a good example, demonstrating the use of
-interactive charts and how they can help to analyse data.</p>
-<p>The charting data can either be embedded into the HTML file or read
-dynamically. The key to the Google Charts is that the data is structured
-in a DataTable <span class="citation">(Inc. 2012d)</span>, and this is
-where the googleVis package helps, as it transforms R data frames into
-JSON <span class="citation">(JSON.org 2006)</span> objects, using the
-<em><a href="https://CRAN.R-project.org/package=jsonlite" class="external-link">jsonlite</a></em>
-package <span class="citation">(Ooms 2014)</span>, as the basis for a
-DataTable.</p>
-<p>As an example we shall look at the html-code of a motion chart from
+2012c)</span> provides a good example of how interactive charts can help
+analyse data.</p>
+<p>Charting data can either be embedded into the HTML file or read
+dynamically. The key to Google Charts is that the data is structured as
+a <code>DataTable</code> <span class="citation">(Inc. 2012d)</span>.
+This is where the googleVis package helps: it uses the <em><a href="https://CRAN.R-project.org/package=jsonlite" class="external-link">jsonlite</a></em>
+package <span class="citation">(Ooms 2014)</span> to transform R data
+frames into JSON <span class="citation">(JSON.org 2006)</span> objects
+as the basis for a <code>DataTable</code>.</p>
+<p>As an example, we shall look at the HTML code for a motion chart from
 Google’s visualisation gallery <span class="citation">(Inc.
 2012b)</span>.</p>
 <pre><code> 1 &lt;html&gt;
@@ -180,23 +178,23 @@ Google’s visualisation gallery <span class="citation">(Inc.
 34   &lt;/div&gt;
 35  &lt;/body&gt;
 36 &lt;/html&gt;</code></pre>
-<p>The code and data are processed and rendered by the browser and is
+<p>The code and data are processed and rendered by the browser and are
 not submitted to any server<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;&lt;a href=&quot;https://developers.google.com/chart/interactive/docs/gallery/linechart#data-policy&quot; class=&quot;external-link&quot;&gt;Data
 Policy&lt;/a&gt;&lt;/p&gt;"><sup>1</sup></a>.</p>
-<p>You will notice that the above HTML code has five generic parts:</p>
+<p>You will notice that the HTML code above has five generic parts:</p>
 <ul>
-<li>references to Google’s AJAX (l. 4) and Visualisation API (ll. 7 -
-8),</li>
-<li>data to visualise as a <code>DataTable</code> (ll. 11 - 24),</li>
-<li>an instance call to create the chart (ll. 25 - 26),</li>
+<li>references to Google’s AJAX (l. 4) and Visualisation API (ll.
+7–8),</li>
+<li>data to visualise as a <code>DataTable</code> (ll. 11–24),</li>
+<li>an instance call to create the chart (ll. 25–26),</li>
 <li>a method call to draw the chart including options, shown here as
 width and height (l. 27),</li>
 <li>an HTML <code>&lt;div&gt;</code> element to add the chart to the
-page (ll. 32 – 34).</li>
+page (ll. 32–34).</li>
 </ul>
-<p>These principles hold true for most of the interactive charts of the
-Google Chart Tools, see the examples in the next section.</p>
-<p>However, before you use the API you should read the <a href="https://developers.google.com/terms/" class="external-link">Google Terms of Service</a>
+<p>These principles hold true for most of the interactive charts in
+Google Chart Tools; see the examples in the next section.</p>
+<p>However, before you use the API, you should read the <a href="https://developers.google.com/terms/" class="external-link">Google Terms of Service</a>
 <span class="citation">(Inc 2012)</span>.</p>
 </div>
 </div>
@@ -204,22 +202,22 @@ Google Chart Tools, see the examples in the next section.</p>
 <div class="section level2">
 <h2 id="the-googlevis-package">The googleVis package<a class="anchor" aria-label="anchor" href="#the-googlevis-package"></a>
 </h2>
-<p>The googleVis package provides an interface between R and the Google
-Chart Tools. The functions of the package allow the user to visualise
-data stored in R data frames with Google Charts.</p>
-<p>The output of a googleVis function is HTML code that contains the
-data and references to JavaScript functions hosted by Google. A browser
-with an Internet connection is required to view the output, and for a
-very few chart types, notably motion charts, also Flash. Examples of
-several chart types are shown below, which have been combined with the
-<code>gvisMerge</code> function.</p>
-<!-- LineChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:43 2026 -->
+<p>The googleVis package provides an interface between R and Google
+Chart Tools. Its functions allow the user to visualise data stored in R
+data frames with Google Charts.</p>
+<p>The output of a googleVis function is HTML code containing the data
+and references to JavaScript functions hosted by Google. A browser with
+an internet connection is required to view the output, and a few chart
+types—notably motion charts—also require Flash. Examples of several
+chart types, combined using the <code>gvisMerge</code> function, are
+shown below.</p>
+<!-- LineChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:02 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataLineChartID1c564010766 () {
+function gvisDataLineChartID1b2167ea9fb6 () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -248,7 +246,7 @@ return(data);
 
 
 // jsData 
-function gvisDataAnnotationChartID1c5641a98fa9 () {
+function gvisDataAnnotationChartID1b211ee69223 () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -320,7 +318,7 @@ return(data);
 
 
 // jsData 
-function gvisDataGaugeID1c567089f639 () {
+function gvisDataGaugeID1b2157b9079b () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -357,7 +355,7 @@ return(data);
 
 
 // jsData 
-function gvisDataGeoChartID1c564a513247 () {
+function gvisDataGeoChartID1b21981ae2a () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -410,7 +408,7 @@ return(data);
 
 
 // jsData 
-function gvisDataTimelineID1c561f813286 () {
+function gvisDataTimelineID1b21ad7c452 () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -443,7 +441,7 @@ return(data);
 
 
 // jsData 
-function gvisDataTreeMapID1c5627c963a4 () {
+function gvisDataTreeMapID1b2166c8cde () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -523,8 +521,8 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartLineChartID1c564010766() {
-var data = gvisDataLineChartID1c564010766();
+function drawChartLineChartID1b2167ea9fb6() {
+var data = gvisDataLineChartID1b2167ea9fb6();
 var options = {};
 options["allowHtml"] = true;
 options["width"] = 300;
@@ -536,7 +534,7 @@ options["titleTextStyle"] = {color:'red',fontName:'Courier',
 options["curveType"] = "function";
 
     var chart = new google.visualization.LineChart(
-    document.getElementById('LineChartID1c564010766')
+    document.getElementById('LineChartID1b2167ea9fb6')
     );
     chart.draw(data,options);
     
@@ -546,8 +544,8 @@ options["curveType"] = "function";
 
 
 // jsDrawChart
-function drawChartAnnotationChartID1c5641a98fa9() {
-var data = gvisDataAnnotationChartID1c5641a98fa9();
+function drawChartAnnotationChartID1b211ee69223() {
+var data = gvisDataAnnotationChartID1b211ee69223();
 var options = {};
 options["width"] = 300;
 options["height"] = 300;
@@ -555,7 +553,7 @@ options["displayAnnotations"] = true;
 options["legendPosition"] = "newRow";
 
     var chart = new google.visualization.AnnotationChart(
-    document.getElementById('AnnotationChartID1c5641a98fa9')
+    document.getElementById('AnnotationChartID1b211ee69223')
     );
     chart.draw(data,options);
     
@@ -565,8 +563,8 @@ options["legendPosition"] = "newRow";
 
 
 // jsDrawChart
-function drawChartGaugeID1c567089f639() {
-var data = gvisDataGaugeID1c567089f639();
+function drawChartGaugeID1b2157b9079b() {
+var data = gvisDataGaugeID1b2157b9079b();
 var options = {};
 options["allowHtml"] = true;
 options["min"] = 0;
@@ -581,7 +579,7 @@ options["width"] = 300;
 options["height"] = 200;
 
     var chart = new google.visualization.Gauge(
-    document.getElementById('GaugeID1c567089f639')
+    document.getElementById('GaugeID1b2157b9079b')
     );
     chart.draw(data,options);
     
@@ -591,15 +589,15 @@ options["height"] = 200;
 
 
 // jsDrawChart
-function drawChartGeoChartID1c564a513247() {
-var data = gvisDataGeoChartID1c564a513247();
+function drawChartGeoChartID1b21981ae2a() {
+var data = gvisDataGeoChartID1b21981ae2a();
 var options = {};
 options["width"] = 300;
 options["height"] = 200;
 options["projection"] = "kavrayskiy-vii";
 
     var chart = new google.visualization.GeoChart(
-    document.getElementById('GeoChartID1c564a513247')
+    document.getElementById('GeoChartID1b21981ae2a')
     );
     chart.draw(data,options);
     
@@ -609,14 +607,14 @@ options["projection"] = "kavrayskiy-vii";
 
 
 // jsDrawChart
-function drawChartTimelineID1c561f813286() {
-var data = gvisDataTimelineID1c561f813286();
+function drawChartTimelineID1b21ad7c452() {
+var data = gvisDataTimelineID1b21ad7c452();
 var options = {};
 options["width"] = 300;
 options["height"] = 200;
 
     var chart = new google.visualization.Timeline(
-    document.getElementById('TimelineID1c561f813286')
+    document.getElementById('TimelineID1b21ad7c452')
     );
     chart.draw(data,options);
     
@@ -626,8 +624,8 @@ options["height"] = 200;
 
 
 // jsDrawChart
-function drawChartTreeMapID1c5627c963a4() {
-var data = gvisDataTreeMapID1c5627c963a4();
+function drawChartTreeMapID1b2166c8cde() {
+var data = gvisDataTreeMapID1b2166c8cde();
 var options = {};
 options["width"] = 300;
 options["height"] = 200;
@@ -640,7 +638,7 @@ options["fontColor"] = "black";
 options["showScale"] = true;
 
     var chart = new google.visualization.TreeMap(
-    document.getElementById('TreeMapID1c5627c963a4')
+    document.getElementById('TreeMapID1b2166c8cde')
     );
     chart.draw(data,options);
     
@@ -664,9 +662,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartLineChartID1c564010766);
+callbacks.push(drawChartLineChartID1b2167ea9fb6);
 })();
-function displayChartLineChartID1c564010766() {
+function displayChartLineChartID1b2167ea9fb6() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -703,9 +701,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartAnnotationChartID1c5641a98fa9);
+callbacks.push(drawChartAnnotationChartID1b211ee69223);
 })();
-function displayChartAnnotationChartID1c5641a98fa9() {
+function displayChartAnnotationChartID1b211ee69223() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -742,9 +740,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartGaugeID1c567089f639);
+callbacks.push(drawChartGaugeID1b2157b9079b);
 })();
-function displayChartGaugeID1c567089f639() {
+function displayChartGaugeID1b2157b9079b() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -781,9 +779,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartGeoChartID1c564a513247);
+callbacks.push(drawChartGeoChartID1b21981ae2a);
 })();
-function displayChartGeoChartID1c564a513247() {
+function displayChartGeoChartID1b21981ae2a() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -820,9 +818,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartTimelineID1c561f813286);
+callbacks.push(drawChartTimelineID1b21ad7c452);
 })();
-function displayChartTimelineID1c561f813286() {
+function displayChartTimelineID1b21ad7c452() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -859,9 +857,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartTreeMapID1c5627c963a4);
+callbacks.push(drawChartTreeMapID1b2166c8cde);
 })();
-function displayChartTreeMapID1c5627c963a4() {
+function displayChartTreeMapID1b2166c8cde() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -882,7 +880,7 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1c564010766"></script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartAnnotationChartID1c5641a98fa9"></script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGaugeID1c567089f639"></script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGeoChartID1c564a513247"></script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartTimelineID1c561f813286"></script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartTreeMapID1c5627c963a4"></script><table border="0" class="table">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1b2167ea9fb6"></script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartAnnotationChartID1b211ee69223"></script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGaugeID1b2157b9079b"></script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGeoChartID1b21981ae2a"></script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartTimelineID1b21ad7c452"></script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartTreeMapID1b2166c8cde"></script><table border="0" class="table">
 <tr>
 <td>
 <table border="0" class="table">
@@ -891,13 +889,13 @@ callbacks.shift()();
 <table cellspacing="10" class="table"><tr>
 <td>
 <!-- divChart -->
-<div id="LineChartID1c564010766" style="width: 300; height: 300;">
+<div id="LineChartID1b2167ea9fb6" style="width: 300; height: 300;">
 
 </div>
 </td>
 <td>
 <!-- divChart -->
-<div id="AnnotationChartID1c5641a98fa9" style="width: 300; height: 300;">
+<div id="AnnotationChartID1b211ee69223" style="width: 300; height: 300;">
 
 </div>
 </td>
@@ -909,13 +907,13 @@ callbacks.shift()();
 <table cellspacing="10" class="table"><tr>
 <td>
 <!-- divChart -->
-<div id="GaugeID1c567089f639" style="width: 300; height: 200;">
+<div id="GaugeID1b2157b9079b" style="width: 300; height: 200;">
 
 </div>
 </td>
 <td>
 <!-- divChart -->
-<div id="GeoChartID1c564a513247" style="width: 300; height: 200;">
+<div id="GeoChartID1b21981ae2a" style="width: 300; height: 200;">
 
 </div>
 </td>
@@ -930,13 +928,13 @@ callbacks.shift()();
 <table cellspacing="10" class="table"><tr>
 <td>
 <!-- divChart -->
-<div id="TimelineID1c561f813286" style="width: 300; height: 200;">
+<div id="TimelineID1b21ad7c452" style="width: 300; height: 200;">
 
 </div>
 </td>
 <td>
 <!-- divChart -->
-<div id="TreeMapID1c5627c963a4" style="width: 300; height: 200;">
+<div id="TreeMapID1b2166c8cde" style="width: 300; height: 200;">
 
 </div>
 </td>
@@ -947,15 +945,15 @@ callbacks.shift()();
 <div class="section level3">
 <h3 id="sec:Installation">Installation<a class="anchor" aria-label="anchor" href="#sec:Installation"></a>
 </h3>
-<p>You can install googleVis in the usual way from CRAN, e.g.:</p>
+<p>You can install googleVis from CRAN in the usual way:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">'googleVis'</span><span class="op">)</span> </span></code></pre></div>
-<p>The installation was successful if the command
-<code><a href="https://mages.github.io/googleVis/">library(googleVis)</a></code> gives you the following message:</p>
+<p>The installation is successful if running
+<code><a href="https://mages.github.io/googleVis/">library(googleVis)</a></code> displays the following message:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mages.github.io/googleVis/">googleVis</a></span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## </span></span>
-<span><span class="co">## Welcome to googleVis version 0.7.3</span></span>
+<span><span class="co">## Welcome to googleVis version 0.7.4</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Please read Google's Terms of Use</span></span>
 <span><span class="co">## before you start using the package:</span></span>
@@ -975,16 +973,15 @@ callbacks.shift()();
 <h2 id="concepts-of-the-googlevis-package">Concepts of the googleVis package<a class="anchor" aria-label="anchor" href="#concepts-of-the-googlevis-package"></a>
 </h2>
 <p>The individual functions of the googleVis package are documented in
-the help pages. Here we will cover only the basic concepts of the
+the help pages. Here, we cover only the basic concepts of the
 package.</p>
-<p>As an example, we will show how to generate a geo chart. It works
-similarly for the other APIs. Further examples are covered in the
+<p>As an example, we show how to generate a geo chart; the process is
+similar for the other APIs. Further examples are covered in the package
 demos<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;See &lt;code&gt;demo(package=&quot;googleVis&quot;)&lt;/code&gt; for a list of
-the available demos&lt;/p&gt;"><sup>2</sup></a> of
-the googleVis package.</p>
-<p>The design of the visualisation functions is fairly generic. The name
-of the visualisation function is <code>'gvis' + ChartType</code>. So for
-a geo chart we have:</p>
+the available demos.&lt;/p&gt;"><sup>2</sup></a>.</p>
+<p>The design of the visualisation functions is fairly generic. Each
+function is named <code>'gvis' + ChartType</code>. For a geo chart, we
+have:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">gchart</span> <span class="op">&lt;-</span>  <span class="fu"><a href="../reference/gvisGeoChart.html">gvisGeoChart</a></span><span class="op">(</span><span class="va">data</span>,</span>
 <span>                     locationvar <span class="op">=</span> <span class="st">""</span>,</span>
@@ -993,38 +990,38 @@ a geo chart we have:</p>
 <span>                     hovervar <span class="op">=</span> <span class="st">""</span>,</span>
 <span>                     options <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>                     <span class="va">chartid</span><span class="op">)</span>                     </span></code></pre></div>
-<p>Here <code>data</code> is the input <code>data.frame</code>,
+<p>Here, <code>data</code> is the input <code>data.frame</code>, while
 <code>locationvar</code>, <code>colorvar</code>, <code>sizevar</code>
-and <code>hovervar</code> specify the various columns used for the plot.
-Display options are set in an optional list, which we discuss in more
-detail later. The options and data requirements follow those of the
-Google Charts API and are documented in the help pages, see</p>
+and <code>hovervar</code> specify the columns used for the plot. Display
+options are passed as an optional list, which we discuss in more detail
+later. The options and data requirements follow those of the Google
+Charts API and are documented in the help pages; see:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/help.html" class="external-link">help</a></span><span class="op">(</span><span class="st">'gvisGeoChart'</span><span class="op">)</span></span></code></pre></div>
-<p>The argument <code>chartid</code> allows the user to set a chart ID
-of the output chart manually. If the argument is missing a random ID
-using <code>tempfile(pattern='')</code> will be generated. Unique chart
-IDs are required to place more than one chart on a web page.</p>
+<p>The <code>chartid</code> argument allows the user to set the ID of
+the output chart manually. If this argument is omitted, a random ID is
+generated using <code>tempfile(pattern='')</code>. Unique chart IDs are
+required when placing more than one chart on a web page.</p>
 <p>The output of a googleVis function is a list of lists (a nested list)
-containing information about the chart type, chart ID and the HTML code
-in a sub-list with header, chart, caption and footer.</p>
-<p>The idea behind this concept is that users can get a complete web
-page, while at the same time offer a facility to extract specific parts,
-such as the chart itself. This is particularly helpful if the package
-functions are used in solutions where the user wants to feed the
-visualisation output into other sites.</p>
-<p>The output of a googleVis function will be of class <code>gvis</code>
-and <code>list</code>. Generic print (<code>print.gvis</code>) and plot
-(<code>plot.gvis</code>) functions exist to ease the handling of such
-objects.</p>
-<p>To illustrate the concept we shall create a Geo chart using the
+containing information about the chart type, the chart ID and the HTML
+code in a sub-list with <code>header</code>, <code>chart</code>,
+<code>caption</code> and <code>footer</code> elements.</p>
+<p>The idea behind this design is to provide users with a complete web
+page while also making it easy to extract specific parts, such as the
+chart itself. This is particularly helpful when feeding the
+visualisation output into other websites.</p>
+<p>The output of a googleVis function is of class <code>gvis</code> and
+<code>list</code>. Generic <code>print</code> (<code>print.gvis</code>)
+and <code>plot</code> (<code>plot.gvis</code>) methods exist to simplify
+working with these objects.</p>
+<p>To illustrate this concept, we shall create a geo chart using the
 <code>Exports</code> data set.</p>
 <div class="section level3">
-<h3 id="geo-chart-example">Geo Chart Example<a class="anchor" aria-label="anchor" href="#geo-chart-example"></a>
+<h3 id="geo-chart-example">Geo chart example<a class="anchor" aria-label="anchor" href="#geo-chart-example"></a>
 </h3>
-<p>Following the documentation of the Google Geo Chart API we need a
-data set which has at least one column with the location variable.</p>
-<p>As an example we use the <code>Exports</code> data set:</p>
+<p>According to the Google Geo Chart API documentation, we need a data
+set with at least one column containing the location variable.</p>
+<p>As an example, we use the <code>Exports</code> data set:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">Exports</span><span class="op">)</span></span>
 <span><span class="va">Exports</span></span></code></pre></div>
@@ -1039,21 +1036,21 @@ data set which has at least one column with the location variable.</p>
 <span><span class="co">## 8         Norway      4   TRUE</span></span>
 <span><span class="co">## 9          Spain      5   TRUE</span></span>
 <span><span class="co">## 10        Turkey      1  FALSE</span></span></code></pre>
-<p>Here we will use the columns <code>'Country'</code> and
-<code>'Profit'</code> as location and colour variable respectively.</p>
+<p>Here, we use the <code>'Country'</code> and <code>'Profit'</code>
+columns as the location and colour variables, respectively.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span> <span class="va">gchart</span> <span class="op">&lt;-</span>  <span class="fu"><a href="../reference/gvisGeoChart.html">gvisGeoChart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">Exports</span>, </span>
 <span>                      locationvar<span class="op">=</span><span class="st">'Country'</span>,</span>
 <span>                      colorvar<span class="op">=</span><span class="st">'Profit'</span>,</span>
 <span>                      options<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>projection<span class="op">=</span><span class="st">"kavrayskiy-vii"</span>, </span>
 <span>                                   width<span class="op">=</span><span class="fl">400</span>, height<span class="op">=</span><span class="fl">200</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p>The structural output of <code>gvisGeoChart</code> is a list of lists
-as described below.</p>
+<p>The structure of the <code>gvisGeoChart</code> output is a list of
+lists, as shown below.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span> <span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">gchart</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## List of 3</span></span>
 <span><span class="co">##  $ type   : chr "GeoChart"</span></span>
-<span><span class="co">##  $ chartid: chr "GeoChartID1c563bee9d2"</span></span>
+<span><span class="co">##  $ chartid: chr "GeoChartID1b215752b2c2"</span></span>
 <span><span class="co">##  $ html   :List of 4</span></span>
 <span><span class="co">##   ..$ header : chr "&lt;!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 </span></span>
 <span><span class="co">##   ..$ chart  : Named chr [1:7] "&lt;!-- GeoChart generated in R 4.6.2</span></span>
@@ -1068,19 +1065,20 @@ type used and the individual chart ID:</p>
 <pre><code><span><span class="co">## [1] "GeoChart"</span></span></code></pre>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">gchart</span><span class="op">$</span><span class="va">chartid</span></span></code></pre></div>
-<pre><code><span><span class="co">## [1] "GeoChartID1c563bee9d2"</span></span></code></pre>
-<p>The html output is a list with header, chart, caption and footer.
-This allows the user to extract only certain parts of the page, or to
-create a complete html page.</p>
-<p>The header part of the html page has only basic html and formatting
-tags:</p>
+<pre><code><span><span class="co">## [1] "GeoChartID1b215752b2c2"</span></span></code></pre>
+<p>The HTML output is a list containing <code>header</code>,
+<code>chart</code>, <code>caption</code> and <code>footer</code>. This
+allows the user to extract only certain parts of the page or to create a
+complete HTML page.</p>
+<p>The header section of the HTML page contains only basic HTML and
+formatting tags:</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">gchart</span>, tag<span class="op">=</span><span class="st">'header'</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## &lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"</span></span>
 <span><span class="co">##   "https://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"&gt;</span></span>
 <span><span class="co">## &lt;html xmlns="https://www.w3.org/1999/xhtml"&gt;</span></span>
 <span><span class="co">## &lt;head&gt;</span></span>
-<span><span class="co">## &lt;title&gt;GeoChartID1c563bee9d2&lt;/title&gt;</span></span>
+<span><span class="co">## &lt;title&gt;GeoChartID1b215752b2c2&lt;/title&gt;</span></span>
 <span><span class="co">## &lt;meta http-equiv="content-type" content="text/html;charset=utf-8" /&gt;</span></span>
 <span><span class="co">## &lt;style type="text/css"&gt;</span></span>
 <span><span class="co">## body {</span></span>
@@ -1095,17 +1093,17 @@ tags:</p>
 <span><span class="co">## &lt;/style&gt;</span></span>
 <span><span class="co">## &lt;/head&gt;</span></span>
 <span><span class="co">## &lt;body&gt;</span></span></code></pre>
-<p>Here we used the <code>print</code> statement with the tag
-<code>'header'</code> instead of <code>gchart$html$header</code> to
-achieve a formatted screen output. This is the same output as
-<code>cat(gchart$html$chart)</code>.</p>
-<p>The actual Google visualisation code is stored with the data as a
-named character vector in the <code>chart</code> item of the HTML list.
-The chart is made up of several JavaScript and HTML statements. Please
-notice that the JavaScript functions are uniquely named with the
-information of the chart ID. This concept allows the user get all the
-chart code directly or only specific parts; see the examples in the help
-page of <code>print.gvis</code> for more details.</p>
+<p>Here, we used the <code>print</code> function with
+<code>tag='header'</code> instead of <code>gchart$html$header</code> to
+produce formatted screen output. This gives the same output as
+<code>cat(gchart$html$header)</code>.</p>
+<p>The actual Google visualisation code is stored alongside the data as
+a named character vector in the <code>chart</code> item of the HTML
+list. The chart is made up of several JavaScript and HTML statements.
+Please note that the JavaScript functions are uniquely named using the
+chart ID. This design allows the user to retrieve either all of the
+chart code directly or only specific parts; see the examples in the
+<code>print.gvis</code> help page for more details.</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">gchart</span><span class="op">$</span><span class="va">html</span><span class="op">$</span><span class="va">chart</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] "jsHeader"       "jsData"         "jsDrawChart"    "jsDisplayChart"</span></span>
@@ -1113,15 +1111,15 @@ page of <code>print.gvis</code> for more details.</p>
 <p>The complete chart can be displayed via:</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">gchart</span>, tag<span class="op">=</span><span class="st">'chart'</span><span class="op">)</span>  <span class="co">## or cat(gchart$html$chart)</span></span></code></pre></div>
-<pre><code><span><span class="co">## &lt;!-- GeoChart generated in R 4.6.2 by googleVis 0.7.3 package --&gt;</span></span>
-<span><span class="co">## &lt;!-- Sat Dec 26 20:40:44 2026 --&gt;</span></span>
+<pre><code><span><span class="co">## &lt;!-- GeoChart generated in R 4.6.2 by googleVis 0.7.4 package --&gt;</span></span>
+<span><span class="co">## &lt;!-- Sat Dec 26 20:45:02 2026 --&gt;</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## &lt;!-- jsHeader --&gt;</span></span>
 <span><span class="co">## &lt;script type="text/javascript"&gt;</span></span>
 <span><span class="co">##  </span></span>
 <span><span class="co">## // jsData </span></span>
-<span><span class="co">## function gvisDataGeoChartID1c563bee9d2 () {</span></span>
+<span><span class="co">## function gvisDataGeoChartID1b215752b2c2 () {</span></span>
 <span><span class="co">## var data = new google.visualization.DataTable();</span></span>
 <span><span class="co">## var datajson =</span></span>
 <span><span class="co">## [</span></span>
@@ -1173,8 +1171,8 @@ page of <code>print.gvis</code> for more details.</p>
 <span><span class="co">## }</span></span>
 <span><span class="co">##  </span></span>
 <span><span class="co">## // jsDrawChart</span></span>
-<span><span class="co">## function drawChartGeoChartID1c563bee9d2() {</span></span>
-<span><span class="co">## var data = gvisDataGeoChartID1c563bee9d2();</span></span>
+<span><span class="co">## function drawChartGeoChartID1b215752b2c2() {</span></span>
+<span><span class="co">## var data = gvisDataGeoChartID1b215752b2c2();</span></span>
 <span><span class="co">## var options = {};</span></span>
 <span><span class="co">## options["width"] = 400;</span></span>
 <span><span class="co">## options["height"] = 200;</span></span>
@@ -1182,7 +1180,7 @@ page of <code>print.gvis</code> for more details.</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">##     var chart = new google.visualization.GeoChart(</span></span>
-<span><span class="co">##     document.getElementById('GeoChartID1c563bee9d2')</span></span>
+<span><span class="co">##     document.getElementById('GeoChartID1b215752b2c2')</span></span>
 <span><span class="co">##     );</span></span>
 <span><span class="co">##     chart.draw(data,options);</span></span>
 <span><span class="co">##     </span></span>
@@ -1206,9 +1204,9 @@ page of <code>print.gvis</code> for more details.</p>
 <span><span class="co">##   pkgs.push(chartid);</span></span>
 <span><span class="co">##   </span></span>
 <span><span class="co">## // Add the drawChart function to the global list of callbacks</span></span>
-<span><span class="co">## callbacks.push(drawChartGeoChartID1c563bee9d2);</span></span>
+<span><span class="co">## callbacks.push(drawChartGeoChartID1b215752b2c2);</span></span>
 <span><span class="co">## })();</span></span>
-<span><span class="co">## function displayChartGeoChartID1c563bee9d2() {</span></span>
+<span><span class="co">## function displayChartGeoChartID1b215752b2c2() {</span></span>
 <span><span class="co">##   var pkgs = window.__gvisPackages = window.__gvisPackages || [];</span></span>
 <span><span class="co">##   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];</span></span>
 <span><span class="co">##   window.clearTimeout(window.__gvisLoad);</span></span>
@@ -1232,21 +1230,21 @@ page of <code>print.gvis</code> for more details.</p>
 <span><span class="co">## &lt;/script&gt;</span></span>
 <span><span class="co">##  </span></span>
 <span><span class="co">## &lt;!-- jsChart --&gt;  </span></span>
-<span><span class="co">## &lt;script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGeoChartID1c563bee9d2"&gt;&lt;/script&gt;</span></span>
+<span><span class="co">## &lt;script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGeoChartID1b215752b2c2"&gt;&lt;/script&gt;</span></span>
 <span><span class="co">##  </span></span>
 <span><span class="co">## &lt;!-- divChart --&gt;</span></span>
 <span><span class="co">##   </span></span>
-<span><span class="co">## &lt;div id="GeoChartID1c563bee9d2" </span></span>
+<span><span class="co">## &lt;div id="GeoChartID1b215752b2c2" </span></span>
 <span><span class="co">##   style="width: 400; height: 200;"&gt;</span></span>
 <span><span class="co">## &lt;/div&gt;</span></span></code></pre>
-<p>Similarly you can also access specific components of the chart,
-e.g. (output truncated)</p>
+<p>Similarly, you can access specific components of the chart (output
+truncated):</p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">gchart</span><span class="op">$</span><span class="va">html</span><span class="op">$</span><span class="va">chart</span><span class="op">[</span><span class="st">'jsChart'</span><span class="op">]</span><span class="op">)</span> <span class="co"># or print(gchart, 'jsChart')</span></span></code></pre></div>
 <pre><code><span><span class="co">## </span></span>
 <span><span class="co">## &lt;!-- jsChart --&gt;  </span></span>
 <span><span class="co">## &lt;script type="text/javascript" src="https://www.google.com/jsapi?c</span></span></code></pre>
-<p>A basic chart caption and html footer are the final items of the html
+<p>A basic chart caption and HTML footer are the final items of the HTML
 list (output truncated):</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">gchart</span>, tag<span class="op">=</span><span class="st">'caption'</span><span class="op">)</span></span></code></pre></div>
@@ -1269,13 +1267,13 @@ list (output truncated):</p>
 <p>To display the page locally, simply type:</p>
 <div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">gchart</span><span class="op">)</span>  <span class="co"># returns invisibly the file name</span></span></code></pre></div>
-<!-- GeoChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:44 2026 -->
+<!-- GeoChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:02 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataGeoChartID1c563bee9d2 () {
+function gvisDataGeoChartID1b215752b2c2 () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -1327,15 +1325,15 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartGeoChartID1c563bee9d2() {
-var data = gvisDataGeoChartID1c563bee9d2();
+function drawChartGeoChartID1b215752b2c2() {
+var data = gvisDataGeoChartID1b215752b2c2();
 var options = {};
 options["width"] = 400;
 options["height"] = 200;
 options["projection"] = "kavrayskiy-vii";
 
     var chart = new google.visualization.GeoChart(
-    document.getElementById('GeoChartID1c563bee9d2')
+    document.getElementById('GeoChartID1b215752b2c2')
     );
     chart.draw(data,options);
     
@@ -1359,9 +1357,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartGeoChartID1c563bee9d2);
+callbacks.push(drawChartGeoChartID1b215752b2c2);
 })();
-function displayChartGeoChartID1c563bee9d2() {
+function displayChartGeoChartID1b215752b2c2() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -1382,36 +1380,36 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGeoChartID1c563bee9d2"></script><!-- divChart --><div id="GeoChartID1c563bee9d2" style="width: 400; height: 200;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGeoChartID1b215752b2c2"></script><!-- divChart --><div id="GeoChartID1b215752b2c2" style="width: 400; height: 200;">
 
 </div>
-<p>The plot method for <code>gvis</code>-objects creates HTML files in a
-temporary folder using the type and chart ID information of the object
-and it will display the output using the R built-in web server.</p>
+<p>The <code>plot</code> method for <code>gvis</code> objects creates
+HTML files in a temporary folder using the object’s type and chart ID,
+and displays the output via R’s built-in web server.</p>
 <p>Note that the chart caption provides a link to the chart code via the
-chart ID for copy and paste.</p>
-<p>The R command <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir()</a></code> will show you the path of the
-per-session temporary directory, in which the files were written. You
-can write the chart into a local html file via the <code>print</code>
-command with the file argument, e.g.</p>
+chart ID for copying and pasting.</p>
+<p>The R command <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir()</a></code> shows the path of the
+per-session temporary directory where the files are written. You can
+write the chart to a local HTML file using the <code>print</code>
+command with the <code>file</code> argument, e.g.:</p>
 <div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">gchart</span>, file<span class="op">=</span><span class="st">"myGoogleVisChart.html"</span><span class="op">)</span></span></code></pre></div>
-<p>Alternatively use the function <code>plot.gvis</code> explicitly,
-e.g. suppose your html file is stored in
-<code>/Users/JoeBloggs/myGoogleVisChart.html</code>. Using the
-<code>plot.gvis</code> the file will be copied into a temporary
-directory and displayed via the R HTTP help server with, in the same way
-as a gvis-object:</p>
+<p>Alternatively, you can call <code>plot.gvis</code> explicitly. For
+example, suppose your HTML file is stored at
+<code>/Users/JoeBloggs/myGoogleVisChart.html</code>. Using
+<code>plot.gvis</code>, the file will be copied into a temporary
+directory and displayed via R’s HTTP help server in the same way as a
+<code>gvis</code> object:</p>
 <div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gvisMethods.html">plot.gvis</a></span><span class="op">(</span><span class="st">"/Users/JoeBloggs/myGoogleVisChart.html"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="setting-options">Setting options<a class="anchor" aria-label="anchor" href="#setting-options"></a>
 </h2>
-<p>Setting the various options of a googleVis objects can be a bit
+<p>Setting the various options of a googleVis object can be a bit
 cumbersome at first. The options follow those of the Google Charts API
-and can be set via a named list using the argument <code>options</code>.
-In the following example, we create a line chart and set various
+and are passed as a named list via the <code>options</code> argument. In
+the following example, we create a line chart and set several
 options:</p>
 <div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>country<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"US"</span>, <span class="st">"GB"</span>, <span class="st">"BR"</span><span class="op">)</span>, </span>
@@ -1435,13 +1433,13 @@ options:</p>
 <span>                         height<span class="op">=</span><span class="fl">300</span>                         </span>
 <span>                       <span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">Line</span><span class="op">)</span></span></code></pre></div>
-<!-- LineChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:45 2026 -->
+<!-- LineChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:02 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataLineChartID1c5636e6079b () {
+function gvisDataLineChartID1b211c2c969c () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -1469,8 +1467,8 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartLineChartID1c5636e6079b() {
-var data = gvisDataLineChartID1c5636e6079b();
+function drawChartLineChartID1b211c2c969c() {
+var data = gvisDataLineChartID1b211c2c969c();
 var options = {};
 options["allowHtml"] = true;
 options["title"] = "Hello World";
@@ -1489,7 +1487,7 @@ options["width"] = 500;
 options["height"] = 300;
 
     var chart = new google.visualization.LineChart(
-    document.getElementById('LineChartID1c5636e6079b')
+    document.getElementById('LineChartID1b211c2c969c')
     );
     chart.draw(data,options);
     
@@ -1513,9 +1511,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartLineChartID1c5636e6079b);
+callbacks.push(drawChartLineChartID1b211c2c969c);
 })();
-function displayChartLineChartID1c5636e6079b() {
+function displayChartLineChartID1b211c2c969c() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -1536,63 +1534,61 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1c5636e6079b"></script><!-- divChart --><div id="LineChartID1c5636e6079b" style="width: 500; height: 300;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1b211c2c969c"></script><!-- divChart --><div id="LineChartID1b211c2c969c" style="width: 500; height: 300;">
 
 </div>
-<p>As you can see from the example above, the simpler options can be set
-by <code>name=value</code>, e.g. <code>width=500</code>, while the more
-complex options with sub-components are listed in curly brackets
-<code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code> and arrays <code>[]</code>, e.g. to define the two
-axes.</p>
+<p>As you can see from the example above, simpler options can be set
+using <code>name=value</code> (e.g. <code>width=500</code>), whereas
+more complex options with sub-components are specified using curly
+brackets <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code> and arrays <code>[]</code> (e.g. to define the
+two axes).</p>
 <p>Generally, the following rules apply:</p>
 <ul>
-<li>parameters with names that do not include a “.” are set with a
-single value, e.g. width and height. Those are set like one would do in
-R, that is <code>options=list(width=200, height=300)</code>. Boolean
-arguments are set to either <code>TRUE</code> or <code>FALSE</code>,
-using the R syntax.</li>
-<li>parameters with names that do not include a “.” and are set with
-multiple values, e.g. <code>color</code>, and are wrapped in
-<code>[ ]</code>, e.g. 
-<code>options=list(colors="['#cbb69d', '#603913', '#c69c6e']")</code>
-</li>
-<li>parameters with names that do include a “.” present parameters with
-several sub-options and have to be set as a string wrapped in “{ }”. The
-values of those sub-options are set via <code>parameter:value</code>.
-Boolean values have to be stated as <code>'true'</code> or
-<code>'false'</code>. For example the Google documentation states the
-formatting options for the vertical axis as <code>vAxis.format</code>.
-Then this parameter can be set in R as:
+<li>Parameters with names that do not include a <code>.</code> take a
+single value (e.g. <code>width</code> and <code>height</code>) and are
+set as usual in R: <code>options=list(width=200, height=300)</code>.
+Boolean arguments are set to either <code>TRUE</code> or
+<code>FALSE</code> using standard R syntax.</li>
+<li>Parameters with names that do not include a <code>.</code> and take
+multiple values (e.g. <code>colors</code>) are wrapped in
+<code>[ ]</code>,
+e.g. <code>options=list(colors="['#cbb69d', '#603913', '#c69c6e']")</code>.</li>
+<li>Parameters with names that include a <code>.</code> represent
+options with sub-options and must be passed as a string wrapped in
+<code>\{ \}</code>. The values of these sub-options are set using
+<code>parameter:value</code>, with boolean values written as
+<code>'true'</code> or <code>'false'</code>. For example, the Google
+documentation specifies the formatting option for the vertical axis as
+<code>vAxis.format</code>, which can be set in R as
 <code>options=list(vAxis="{format:'#,###%'}")</code>.</li>
-<li>If several sub-options have to be set, e.g. 
+<li>If several sub-options need to be set—such as
 <code>titleTextStyle.color</code>, <code>titleTextStyle.fontName</code>
-and <code>titleTextStyle.fontSize</code>, then those can be combined in
-one list item such as:
-<code>options=list(titleTextStyle="{color:'red',fontName:'Courier', fontSize:16}")</code>
-</li>
-<li>parameters that can have more than one value per sub-options are
-wrapped in <code>[ ]</code>. For example to set the labels for left and
-right axes use:
-<code>options=list(vAxes="[{title:'val1'}, {title:'val2'}]")</code>
-</li>
+and <code>titleTextStyle.fontSize</code>—they can be combined in a
+single list item:
+<code>options=list(titleTextStyle="{color:'red',fontName:'Courier', fontSize:16}")</code>.</li>
+<li>Parameters that can take more than one value per sub-option are
+wrapped in <code>[ ]</code>. For example, to set labels for both the
+left and right axes, use
+<code>options=list(vAxes="[{title:'val1'}, {title:'val2'}]")</code>.</li>
 </ul>
 <div class="section level3">
-<h3 id="chart-editor">Chart Editor<a class="anchor" aria-label="anchor" href="#chart-editor"></a>
+<h3 id="chart-editor">Chart editor<a class="anchor" aria-label="anchor" href="#chart-editor"></a>
 </h3>
-<p>A special option for all charts is <code>gvis.editor</code>, which
-adds an edit button to the page, allowing the user to edit, change and
-customise the chart on the fly. The content of the option
-<code>gvis.editor</code> describes the label of the browser button.</p>
+<p>A special option available for all charts is
+<code>gvis.editor</code>, which adds an edit button to the page,
+allowing the user to edit, change and customise the chart on the fly.
+The value of <code>gvis.editor</code> sets the label on the browser
+button.</p>
 <div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">Editor</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gvisLineChart.html">gvisLineChart</a></span><span class="op">(</span><span class="va">df</span>, options<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>gvis.editor<span class="op">=</span><span class="st">'Edit me!'</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">Editor</span><span class="op">)</span></span></code></pre></div>
-<!-- LineChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:45 2026 -->
+<!-- LineChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:02 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataLineChartID1c56d690102 () {
+function gvisDataLineChartID1b2116eb109b () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -1620,30 +1616,30 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartLineChartID1c56d690102() {
-var data = gvisDataLineChartID1c56d690102();
+function drawChartLineChartID1b2116eb109b() {
+var data = gvisDataLineChartID1b2116eb109b();
 var options = {};
 options["allowHtml"] = true;
 
-    chartLineChartID1c56d690102 = new google.visualization.ChartWrapper({
+    chartLineChartID1b2116eb109b = new google.visualization.ChartWrapper({
     dataTable: data,       
     chartType: 'LineChart',
-    containerId: 'LineChartID1c56d690102',
+    containerId: 'LineChartID1b2116eb109b',
     options: options
     });
-    chartLineChartID1c56d690102.draw();
+    chartLineChartID1b2116eb109b.draw();
     
 
 }
 
-  function openEditorLineChartID1c56d690102() {
+  function openEditorLineChartID1b2116eb109b() {
   var editor = new google.visualization.ChartEditor();
   google.visualization.events.addListener(editor, 'ok',
   function() { 
-  chartLineChartID1c56d690102 = editor.getChartWrapper();  
-  chartLineChartID1c56d690102.draw(document.getElementById('LineChartID1c56d690102')); 
+  chartLineChartID1b2116eb109b = editor.getChartWrapper();  
+  chartLineChartID1b2116eb109b.draw(document.getElementById('LineChartID1b2116eb109b')); 
   }); 
-  editor.openDialog(chartLineChartID1c56d690102);
+  editor.openDialog(chartLineChartID1b2116eb109b);
   }
     
  
@@ -1663,9 +1659,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartLineChartID1c56d690102);
+callbacks.push(drawChartLineChartID1b2116eb109b);
 })();
-function displayChartLineChartID1c56d690102() {
+function displayChartLineChartID1b2116eb109b() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -1686,40 +1682,40 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1c56d690102"></script><!-- divChart --><input type="button" onclick="openEditorLineChartID1c56d690102()" value="Edit me!"><br><div id="LineChartID1c56d690102" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1b2116eb109b"></script><!-- divChart --><input type="button" onclick="openEditorLineChartID1b2116eb109b()" value="Edit me!"><br><div id="LineChartID1b2116eb109b" style="width: 500; height: automatic;">
 
 </div>
 </div>
 </div>
 <div class="section level2">
-<h2 id="embedding-googlevis-in-web-sites">Embedding googleVis in web sites<a class="anchor" aria-label="anchor" href="#embedding-googlevis-in-web-sites"></a>
+<h2 id="embedding-googlevis-in-websites">Embedding googleVis in websites<a class="anchor" aria-label="anchor" href="#embedding-googlevis-in-websites"></a>
 </h2>
 <p>Suppose you have an existing web page and would like to integrate the
 output of a googleVis function, such as <code>gvisLineChart</code>. In
-this case you only need the chart output from
-<code>gvisLineChart</code>. So you can either copy and paste the output
+this case, you only need the chart output from
+<code>gvisLineChart</code>. You can either copy and paste the output
 from the R console</p>
 <div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">gchart</span>, <span class="st">'chart'</span><span class="op">)</span>  <span class="co">## or cat(gchart$html$chart) </span></span></code></pre></div>
-<p>into your existing html page, or write the content directly into a
+<p>into your existing HTML page, or write the content directly to a
 file</p>
 <div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">gchart</span>, <span class="st">'chart'</span>, file<span class="op">=</span><span class="st">'myfilename'</span><span class="op">)</span></span></code></pre></div>
 <p>and process it from there.</p>
 </div>
 <div class="section level2">
-<h2 id="using-googlevis-with-shiny">Using googleVis with shiny<a class="anchor" aria-label="anchor" href="#using-googlevis-with-shiny"></a>
+<h2 id="using-googlevis-with-shiny">Using googleVis with Shiny<a class="anchor" aria-label="anchor" href="#using-googlevis-with-shiny"></a>
 </h2>
-<p><a href="https://shiny.posit.co/" class="external-link">Shiny</a> is a package by RStudio,
-which makes it incredibly easy to build interactive web applications
-with R.</p>
-<p>With version 0.4.0 of googleVis support for shiny apps was added. Joe
-Cheng contributed the <code>renderGvis</code> function which allows
-users to use googleVis output in shiny in a similar way to other
+<p><a href="https://shiny.posit.co/" class="external-link">Shiny</a> is a package by RStudio
+that makes it remarkably easy to build interactive web applications with
+R.</p>
+<p>Support for Shiny apps was added in googleVis version 0.4.0. Joe
+Cheng contributed the <code>renderGvis</code> function, which allows
+users to include googleVis output in Shiny in much the same way as other
 plotting functions.</p>
-<p>The following example has been taken from the help file of
-<code>renderGvis</code>. It displays a scatter chart where the user can
-select the data set to be displayed.</p>
+<p>The following example is taken from the <code>renderGvis</code> help
+file. It displays a scatter chart for which the user can select the data
+set.</p>
 <div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># server.R</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mages.github.io/googleVis/">googleVis</a></span><span class="op">)</span></span>
@@ -1748,7 +1744,7 @@ select the data set to be displayed.</p>
 <span>    <span class="fu">htmlOutput</span><span class="op">(</span><span class="st">"view"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p>You can run the example locally with the following statement.</p>
+<p>You can run the example locally with the following commands:</p>
 <div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/" class="external-link">shiny</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/runApp.html" class="external-link">runApp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"shiny/"</span>, package<span class="op">=</span><span class="st">"googleVis"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -1757,41 +1753,39 @@ select the data set to be displayed.</p>
 <h2 id="setting-default-behaviour-of-print-gvis-and-plot-gvis">Setting default behaviour of <code>print.gvis</code> and
 <code>plot.gvis</code><a class="anchor" aria-label="anchor" href="#setting-default-behaviour-of-print-gvis-and-plot-gvis"></a>
 </h2>
-<p>In googleVis version 0.3.2 the function <code>plot.gvis</code> gained
-the same argument as <code>print.gvis</code>: <code>tag</code>. By
-default the <code>tag</code> argument is set to <code>NULL</code> in
-<code>plot.gvis</code> and the plot function will display its output in
-a browser window. However, if <code>tag</code> is not <code>NULL</code>
-the function <code>plot.gvis</code> will behave exactly like
-<code>print.gvis</code>.</p>
-<p>The default <code>tag</code> can be set for both functions globally
-via the <code><a href="https://rdrr.io/r/base/options.html" class="external-link">options()</a></code> function. On package load googleVis sets
+<p>In googleVis version 0.3.2, <code>plot.gvis</code> gained the same
+<code>tag</code> argument as <code>print.gvis</code>. By default,
+<code>tag</code> is set to <code>NULL</code> in <code>plot.gvis</code>,
+so the function displays its output in a browser window. However, if
+<code>tag</code> is not <code>NULL</code>, <code>plot.gvis</code>
+behaves exactly like <code>print.gvis</code>.</p>
+<p>The default <code>tag</code> can be set globally for both functions
+via <code><a href="https://rdrr.io/r/base/options.html" class="external-link">options()</a></code>. When the package is loaded, googleVis sets
 <code>options(gvis.print.tag='html')</code> and
 <code>options(gvis.plot.tag=NULL)</code>.</p>
-<p>Suppose you would set <code>options(gvis.plot.tag='chart')</code>
-then all following plot statements would print the chart part of the
-gvis-object only, without opening a browser window. This might seem a
-bit odd at first, yet it becomes helpful when you write R Markdown files
-for <code>knitr</code> or files for other packages such as
-<code>R.rsp</code>.</p>
-<p>While you draft your file you may want to see the output of googleVis
-in an interactive way, so you set
-<code>options(gvis.plot.tag=NULL)</code> at the top of the file and you
-change the setting to <code>'chart'</code> before you parse the file,
-say with <code>knitr</code>. This will ensure that all plot statements
-return the HTML code of the chart, rather than opening browser
-windows.</p>
+<p>If you set <code>options(gvis.plot.tag='chart')</code>, all
+subsequent <code>plot</code> statements will print only the chart part
+of the <code>gvis</code> object, without opening a browser window. This
+might seem a bit odd at first, yet it becomes very helpful when writing
+R Markdown files for <code>knitr</code> or files for other packages such
+as <code>R.rsp</code>.</p>
+<p>While drafting your file, you may want to view the googleVis output
+interactively; you can set <code>options(gvis.plot.tag=NULL)</code> at
+the top of the file and then change it to <code>'chart'</code> before
+processing the file with <code>knitr</code>. This ensures that all
+<code>plot</code> statements return the HTML code of the chart rather
+than opening browser windows.</p>
 </div>
 <div class="section level2">
 <h2 id="using-googlevis-with-knitr">Using googleVis with knitr<a class="anchor" aria-label="anchor" href="#using-googlevis-with-knitr"></a>
 </h2>
 <p>Using googleVis with <a href="https://yihui.org/knitr/" class="external-link">knitr</a>
-<span class="citation">(Xie 2013)</span> is a convenient way of creating
-interactive reproducible reports. The approach taken by knitr is similar
-to Sweave, you can combine R code with text and formatting tags.
+<span class="citation">(Xie 2013)</span> is a convenient way to create
+interactive, reproducible reports. The approach taken by knitr is
+similar to Sweave: you can combine R code with text and formatting tags.
 However, knitr can also export to HTML, which is required to embed
 googleVis charts.</p>
-<p>To include googleVis output into a knitr document you have to set the
+<p>To include googleVis output in a knitr document, set the
 <code>self_contained</code> option to <code>false</code> in the YAML
 header:</p>
 <pre><code>---
@@ -1801,8 +1795,8 @@ output:
     self_contained: false
 ---</code></pre>
 <p>Furthermore, the chunk option <code>results</code> should be set to
-<code>'asis'</code>, so that the html output is written into the
-markdown file.</p>
+<code>'asis'</code> so that the HTML output is written directly into the
+Markdown file.</p>
 <p>You can either use the <code>print</code> statement:</p>
 <div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" tabindex="-1"></a><span class="st">```</span><span class="at">{r results='asis'}</span></span>
 <span id="cb38-2"><a href="#cb38-2" tabindex="-1"></a><span class="at">gchart &lt;- gvisColumnChart(CityPopularity, 'City', 'Popularity',</span></span>
@@ -1810,62 +1804,60 @@ markdown file.</p>
 <span id="cb38-4"><a href="#cb38-4" tabindex="-1"></a><span class="at">                                     legend='none'))</span></span>
 <span id="cb38-5"><a href="#cb38-5" tabindex="-1"></a><span class="at">print(gchart, 'chart')</span></span>
 <span id="cb38-6"><a href="#cb38-6" tabindex="-1"></a><span class="st">```</span></span></code></pre></div>
-<p>or alternative change the behaviour of the <code>plot</code> function
-via setting <code>options(gvis.plot.tag = 'chart')</code>. With this
-setting <code>plot(x)</code> will no longer open a browser window, but
-produce the same output as <code>print(x, tag='chart')</code>, if
-<code>x</code> is a gvis-object.</p>
-<p>Hence, setting the option <code>gvis.plot.tag</code> in a knitr
-markdown Rmd-file to <code>'chart'</code> will automatically turn all
-following plot statements into html output.</p>
-<p>Note that you can use the <code><a href="https://rdrr.io/r/base/options.html" class="external-link">options()</a></code> command in your
-knitr file to switch between an interactive mode, where you are likely
-to experiment, via copying and pasting R code into the console and
-running <code>knit</code> on the whole file.</p>
-<p>A more comprehensive example is given in the help file to
+<p>or, alternatively, change the behaviour of the <code>plot</code>
+function by setting <code>options(gvis.plot.tag = 'chart')</code>. With
+this setting, <code>plot(x)</code> will no longer open a browser window,
+instead producing the same output as <code>print(x, tag='chart')</code>
+when <code>x</code> is a <code>gvis</code> object.</p>
+<p>Hence, setting <code>gvis.plot.tag</code> to <code>'chart'</code> in
+a knitr R Markdown (<code>.Rmd</code>) file will automatically turn all
+subsequent <code>plot</code> statements into HTML output.</p>
+<p>Note that you can use <code><a href="https://rdrr.io/r/base/options.html" class="external-link">options()</a></code> in your knitr file to
+switch between interactive mode—where you experiment by copying and
+pasting R code into the console—and knitting the entire file.</p>
+<p>A more comprehensive example is given in the help file for
 <code><a href="../reference/gvisMethods.html">?plot.gvis</a></code>.</p>
 </div>
 <div class="section level2">
 <h2 id="using-googlevis-in-presentations">Using googleVis in presentations<a class="anchor" aria-label="anchor" href="#using-googlevis-in-presentations"></a>
 </h2>
-<p>The Google Chart Tools are designed for web pages, so it should be no
+<p>Google Chart Tools is designed for web pages, so it should come as no
 surprise that it can be difficult or impossible to embed googleVis
-output in traditional presentation software like MS PowerPoint, Google
-Docs, OpenOffice Impress or Apple Keynote.</p>
-<p>The easiest way is to include screen shots into the slide with links
-to the live web pages. But this approach requires the presenter to
-switch between applications during her talk. This can be fun, but quite
-often it is not.</p>
-<p>An alternative would be to build the presentation as a web page
-itself.</p>
-<p>A popular approach here is the <code>slidify</code> package by
-Ramnath Vaidyanathan, <span class="citation">(Vaidyanathan 2012)</span>
-that builds on the knitr Markdown approach of the previous section. An
-example of a <code>slidify</code> presentation is the <a href="https://decastillo.github.io/googleVis_Tutorial/" class="external-link">googleVis
+output in traditional presentation software such as MS PowerPoint,
+Google Docs, OpenOffice Impress or Apple Keynote.</p>
+<p>The easiest workaround is to include screenshots in the slides with
+links to the live web pages. However, this approach requires the
+presenter to switch between applications during their talk. This can be
+fun, though quite often it is not.</p>
+<p>An alternative is to build the presentation as a web page itself.</p>
+<p>A popular option is the <code>slidify</code> package by Ramnath
+Vaidyanathan <span class="citation">(Vaidyanathan 2012)</span>, which
+builds on the knitr Markdown approach described in the previous section.
+An example of a <code>slidify</code> presentation is the <a href="https://decastillo.github.io/googleVis_Tutorial/" class="external-link">googleVis
 tutorial</a> given at the useR! conference in 2013, <span class="citation">Gesmann and Castillo (2013)</span>.</p>
 </div>
 <div class="section level2">
-<h2 id="using-trendlines-with-googlevis">Using Trendlines with googleVis<a class="anchor" aria-label="anchor" href="#using-trendlines-with-googlevis"></a>
+<h2 id="using-trendlines-with-googlevis">Using trendlines with googleVis<a class="anchor" aria-label="anchor" href="#using-trendlines-with-googlevis"></a>
 </h2>
-<p>A trendline is a line superimposed on a chart revealing the overall
+<p>A trendline is a line superimposed on a chart to reveal the overall
 direction of the data. Google Charts can automatically generate
-trendlines for Scatter Charts, Bar Charts, Column Charts and Line
-Charts.</p>
-<p>For more details visit: <a href="https://developers.google.com/chart/interactive/docs/gallery/trendlines" class="external-link uri">https://developers.google.com/chart/interactive/docs/gallery/trendlines</a></p>
+trendlines for scatter charts, bar charts, column charts and line
+charts.</p>
+<p>For more details, visit: <a href="https://developers.google.com/chart/interactive/docs/gallery/trendlines" class="external-link uri">https://developers.google.com/chart/interactive/docs/gallery/trendlines</a></p>
 <div class="section level3">
-<h3 id="linear-trend-line">Linear trend line<a class="anchor" aria-label="anchor" href="#linear-trend-line"></a>
+<h3 id="linear-trendline">Linear trendline<a class="anchor" aria-label="anchor" href="#linear-trendline"></a>
 </h3>
 <div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/gvisScatterChart.html">gvisScatterChart</a></span><span class="op">(</span><span class="va">women</span>, options<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>trendlines<span class="op">=</span><span class="st">"0"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<!-- ScatterChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:45 2026 -->
+<!-- ScatterChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataScatterChartID1c564409cf60 () {
+function gvisDataScatterChartID1b21557b7e39 () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -1937,14 +1929,14 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartScatterChartID1c564409cf60() {
-var data = gvisDataScatterChartID1c564409cf60();
+function drawChartScatterChartID1b21557b7e39() {
+var data = gvisDataScatterChartID1b21557b7e39();
 var options = {};
 options["allowHtml"] = true;
 options["trendlines"] = "0";
 
     var chart = new google.visualization.ScatterChart(
-    document.getElementById('ScatterChartID1c564409cf60')
+    document.getElementById('ScatterChartID1b21557b7e39')
     );
     chart.draw(data,options);
     
@@ -1968,9 +1960,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartScatterChartID1c564409cf60);
+callbacks.push(drawChartScatterChartID1b21557b7e39);
 })();
-function displayChartScatterChartID1c564409cf60() {
+function displayChartScatterChartID1b21557b7e39() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -1991,12 +1983,12 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartScatterChartID1c564409cf60"></script><!-- divChart --><div id="ScatterChartID1c564409cf60" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartScatterChartID1b21557b7e39"></script><!-- divChart --><div id="ScatterChartID1b21557b7e39" style="width: 500; height: automatic;">
 
 </div>
 </div>
 <div class="section level3">
-<h3 id="exponential-trend-line-with-equation-shown-in-legend">Exponential trend line with equation shown in legend<a class="anchor" aria-label="anchor" href="#exponential-trend-line-with-equation-shown-in-legend"></a>
+<h3 id="exponential-trendline-with-equation-shown-in-legend">Exponential trendline with equation shown in legend<a class="anchor" aria-label="anchor" href="#exponential-trendline-with-equation-shown-in-legend"></a>
 </h3>
 <div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
@@ -2008,13 +2000,13 @@ callbacks.shift()();
 <span><span class="st">                     opacity: 0.5}}"</span>,</span>
 <span>    chartArea<span class="op">=</span><span class="st">"{left:50,top:20,width:'50%',height:'75%'}"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<!-- ScatterChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:45 2026 -->
+<!-- ScatterChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataScatterChartID1c564c39551c () {
+function gvisDataScatterChartID1b21780264d0 () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -2086,8 +2078,8 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartScatterChartID1c564c39551c() {
-var data = gvisDataScatterChartID1c564c39551c();
+function drawChartScatterChartID1b21780264d0() {
+var data = gvisDataScatterChartID1b21780264d0();
 var options = {};
 options["allowHtml"] = true;
 options["trendlines"] = {0: { type: 'exponential',  
@@ -2098,7 +2090,7 @@ options["trendlines"] = {0: { type: 'exponential',
 options["chartArea"] = {left:50,top:20,width:'50%',height:'75%'};
 
     var chart = new google.visualization.ScatterChart(
-    document.getElementById('ScatterChartID1c564c39551c')
+    document.getElementById('ScatterChartID1b21780264d0')
     );
     chart.draw(data,options);
     
@@ -2122,9 +2114,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartScatterChartID1c564c39551c);
+callbacks.push(drawChartScatterChartID1b21780264d0);
 })();
-function displayChartScatterChartID1c564c39551c() {
+function displayChartScatterChartID1b21780264d0() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -2145,12 +2137,12 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartScatterChartID1c564c39551c"></script><!-- divChart --><div id="ScatterChartID1c564c39551c" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartScatterChartID1b21780264d0"></script><!-- divChart --><div id="ScatterChartID1b21780264d0" style="width: 500; height: automatic;">
 
 </div>
 </div>
 <div class="section level3">
-<h3 id="add-trend-line-to-column-chart">Add trend line to column chart<a class="anchor" aria-label="anchor" href="#add-trend-line-to-column-chart"></a>
+<h3 id="adding-a-trendline-to-a-column-chart">Adding a trendline to a column chart<a class="anchor" aria-label="anchor" href="#adding-a-trendline-to-a-column-chart"></a>
 </h3>
 <div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>val1<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">3</span>,<span class="fl">4</span>,<span class="fl">5</span>,<span class="fl">6</span>,<span class="fl">8</span><span class="op">)</span>, </span>
@@ -2159,13 +2151,13 @@ callbacks.shift()();
 <span>  <span class="fu"><a href="../reference/gvisColumnChart.html">gvisColumnChart</a></span><span class="op">(</span><span class="va">dat</span>,</span>
 <span>                  options<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>trendlines<span class="op">=</span><span class="st">"{0: {}}"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<!-- ColumnChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:45 2026 -->
+<!-- ColumnChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataColumnChartID1c566e03b295 () {
+function gvisDataColumnChartID1b213c9989d0 () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -2201,14 +2193,14 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartColumnChartID1c566e03b295() {
-var data = gvisDataColumnChartID1c566e03b295();
+function drawChartColumnChartID1b213c9989d0() {
+var data = gvisDataColumnChartID1b213c9989d0();
 var options = {};
 options["allowHtml"] = true;
 options["trendlines"] = {0: {}};
 
     var chart = new google.visualization.ColumnChart(
-    document.getElementById('ColumnChartID1c566e03b295')
+    document.getElementById('ColumnChartID1b213c9989d0')
     );
     chart.draw(data,options);
     
@@ -2232,9 +2224,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartColumnChartID1c566e03b295);
+callbacks.push(drawChartColumnChartID1b213c9989d0);
 })();
-function displayChartColumnChartID1c566e03b295() {
+function displayChartColumnChartID1b213c9989d0() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -2255,12 +2247,12 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartColumnChartID1c566e03b295"></script><!-- divChart --><div id="ColumnChartID1c566e03b295" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartColumnChartID1b213c9989d0"></script><!-- divChart --><div id="ColumnChartID1b213c9989d0" style="width: 500; height: automatic;">
 
 </div>
 </div>
 <div class="section level3">
-<h3 id="changing-labels-in-legend">Changing labels in legend<a class="anchor" aria-label="anchor" href="#changing-labels-in-legend"></a>
+<h3 id="changing-labels-in-the-legend">Changing labels in the legend<a class="anchor" aria-label="anchor" href="#changing-labels-in-the-legend"></a>
 </h3>
 <div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dat</span><span class="op">$</span><span class="va">val3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>,<span class="fl">6</span>,<span class="fl">10</span>,<span class="fl">12</span>,<span class="fl">15</span>,<span class="fl">20</span><span class="op">)</span></span>
@@ -2278,13 +2270,13 @@ callbacks.shift()();
 <span><span class="st">                                      width:'50%',height:'75%'}"</span></span>
 <span>                  <span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<!-- ColumnChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:45 2026 -->
+<!-- ColumnChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataColumnChartID1c5674cea560 () {
+function gvisDataColumnChartID1b2162f4269e () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -2327,8 +2319,8 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartColumnChartID1c5674cea560() {
-var data = gvisDataColumnChartID1c5674cea560();
+function drawChartColumnChartID1b2162f4269e() {
+var data = gvisDataColumnChartID1b2162f4269e();
 var options = {};
 options["allowHtml"] = true;
 options["trendlines"] = {
@@ -2343,7 +2335,7 @@ options["chartArea"] = {left:50,top:20,
                                       width:'50%',height:'75%'};
 
     var chart = new google.visualization.ColumnChart(
-    document.getElementById('ColumnChartID1c5674cea560')
+    document.getElementById('ColumnChartID1b2162f4269e')
     );
     chart.draw(data,options);
     
@@ -2367,9 +2359,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartColumnChartID1c5674cea560);
+callbacks.push(drawChartColumnChartID1b2162f4269e);
 })();
-function displayChartColumnChartID1c5674cea560() {
+function displayChartColumnChartID1b2162f4269e() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -2390,38 +2382,38 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartColumnChartID1c5674cea560"></script><!-- divChart --><div id="ColumnChartID1c5674cea560" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartColumnChartID1b2162f4269e"></script><!-- divChart --><div id="ColumnChartID1b2162f4269e" style="width: 500; height: automatic;">
 
 </div>
 </div>
 </div>
 <div class="section level2">
-<h2 id="using-roles-via-googlevis">Using Roles via googleVis<a class="anchor" aria-label="anchor" href="#using-roles-via-googlevis"></a>
+<h2 id="using-roles-via-googlevis">Using roles via googleVis<a class="anchor" aria-label="anchor" href="#using-roles-via-googlevis"></a>
 </h2>
-<p>Roles add the ability to pass columns for further processing
-downstream. Role columns must follow column they pertain to. Proper
-naming conventions must be observed. For example, roles fulfilling
-tooltip roles and must be called “foo.blah.tooltip”. For more details
-see the <a href="https://developers.google.com/chart/interactive/docs/roles" class="external-link">Google
+<p>Roles provide the ability to pass columns for further downstream
+processing. Role columns must immediately follow the column they pertain
+to, and proper naming conventions must be observed. For example, columns
+fulfilling tooltip roles must be named <code>"foo.blah.tooltip"</code>.
+For more details, see the <a href="https://developers.google.com/chart/interactive/docs/roles" class="external-link">Google
 documentation</a>.</p>
-<p>The following examples should help to illustrate the concept.</p>
-<p>The first example uses a data set that has the additional column
-<code>pop.html.tooltip</code> with the first 11 letters of the Latin
-alphabet. This column is mapped automatically as a tooltip when the user
-hovers over the chart point.</p>
+<p>The following examples illustrate the concept.</p>
+<p>The first example uses a data set with an additional
+<code>pop.html.tooltip</code> column containing the first 11 letters of
+the Latin alphabet. This column is mapped automatically as a tooltip
+when the user hovers over a chart point.</p>
 <div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>year<span class="op">=</span><span class="fl">1</span><span class="op">:</span><span class="fl">11</span>,pop<span class="op">=</span><span class="fl">1</span><span class="op">:</span><span class="fl">11</span>,</span>
 <span>                 pop.html.tooltip<span class="op">=</span><span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">11</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span> </span>
 <span>  <span class="fu"><a href="../reference/gvisScatterChart.html">gvisScatterChart</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<!-- ScatterChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:45 2026 -->
+<!-- ScatterChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataScatterChartID1c565e40c5e7 () {
+function gvisDataScatterChartID1b21777942bf () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -2489,13 +2481,13 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartScatterChartID1c565e40c5e7() {
-var data = gvisDataScatterChartID1c565e40c5e7();
+function drawChartScatterChartID1b21777942bf() {
+var data = gvisDataScatterChartID1b21777942bf();
 var options = {};
 options["allowHtml"] = true;
 
     var chart = new google.visualization.ScatterChart(
-    document.getElementById('ScatterChartID1c565e40c5e7')
+    document.getElementById('ScatterChartID1b21777942bf')
     );
     chart.draw(data,options);
     
@@ -2519,9 +2511,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartScatterChartID1c565e40c5e7);
+callbacks.push(drawChartScatterChartID1b21777942bf);
 })();
-function displayChartScatterChartID1c565e40c5e7() {
+function displayChartScatterChartID1b21777942bf() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -2542,15 +2534,15 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartScatterChartID1c565e40c5e7"></script><!-- divChart --><div id="ScatterChartID1c565e40c5e7" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartScatterChartID1b21777942bf"></script><!-- divChart --><div id="ScatterChartID1b21777942bf" style="width: 500; height: automatic;">
 
 </div>
-<p>HTML code can be embedded into the tooltip as well, if the option
-<code>isHtml</code> is set to true.</p>
-<p>Often it is helpful to highlight certain parts of the data. The
-Google API distinguishes between certainty and emphasis. In a similar
-way to above additional columns with boolean values have to be added to
-the data.</p>
+<p>HTML code can also be embedded into the tooltip if the
+<code>isHtml</code> option is set to <code>true</code>.</p>
+<p>It is often helpful to highlight certain parts of the data. The
+Google API distinguishes between certainty and emphasis. As above,
+additional columns containing boolean values must be added to the
+data.</p>
 <div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>year<span class="op">=</span><span class="fl">1</span><span class="op">:</span><span class="fl">11</span>, x<span class="op">=</span><span class="fl">1</span><span class="op">:</span><span class="fl">11</span>,</span>
 <span>                 x.scope<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="cn">TRUE</span>, <span class="fl">8</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="cn">FALSE</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -2560,13 +2552,13 @@ the data.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/gvisScatterChart.html">gvisScatterChart</a></span><span class="op">(</span><span class="va">df</span>,options<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>lineWidth<span class="op">=</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<!-- ScatterChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:46 2026 -->
+<!-- ScatterChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataScatterChartID1c561526cd82 () {
+function gvisDataScatterChartID1b2113a5d95b () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -2682,14 +2674,14 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartScatterChartID1c561526cd82() {
-var data = gvisDataScatterChartID1c561526cd82();
+function drawChartScatterChartID1b2113a5d95b() {
+var data = gvisDataScatterChartID1b2113a5d95b();
 var options = {};
 options["allowHtml"] = true;
 options["lineWidth"] = 2;
 
     var chart = new google.visualization.ScatterChart(
-    document.getElementById('ScatterChartID1c561526cd82')
+    document.getElementById('ScatterChartID1b2113a5d95b')
     );
     chart.draw(data,options);
     
@@ -2713,9 +2705,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartScatterChartID1c561526cd82);
+callbacks.push(drawChartScatterChartID1b2113a5d95b);
 })();
-function displayChartScatterChartID1c561526cd82() {
+function displayChartScatterChartID1b2113a5d95b() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -2736,11 +2728,12 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartScatterChartID1c561526cd82"></script><!-- divChart --><div id="ScatterChartID1c561526cd82" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartScatterChartID1b2113a5d95b"></script><!-- divChart --><div id="ScatterChartID1b2113a5d95b" style="width: 500; height: automatic;">
 
 </div>
-<p>Using roles with column or bar charts has some specifics. Instead of
-‘emphasize’ use ‘style’ to change the colours.</p>
+<p>Using roles with column or bar charts has a few specific
+requirements: instead of <code>'emphasize'</code>, use
+<code>'style'</code> to change the colours.</p>
 <div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>Year<span class="op">=</span><span class="fl">2010</span><span class="op">:</span><span class="fl">2013</span>,</span>
 <span>                  Sales<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">600</span>, <span class="fl">1500</span>, <span class="fl">800</span>, <span class="fl">1000</span><span class="op">)</span>,</span>
@@ -2754,13 +2747,13 @@ callbacks.shift()();
 <span>                  yvar<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'Sales'</span>, <span class="st">'Sales.certainty'</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<!-- ColumnChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:46 2026 -->
+<!-- ColumnChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataColumnChartID1c56228fce84 () {
+function gvisDataColumnChartID1b212a90e9f7 () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -2793,13 +2786,13 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartColumnChartID1c56228fce84() {
-var data = gvisDataColumnChartID1c56228fce84();
+function drawChartColumnChartID1b212a90e9f7() {
+var data = gvisDataColumnChartID1b212a90e9f7();
 var options = {};
 options["allowHtml"] = true;
 
     var chart = new google.visualization.ColumnChart(
-    document.getElementById('ColumnChartID1c56228fce84')
+    document.getElementById('ColumnChartID1b212a90e9f7')
     );
     chart.draw(data,options);
     
@@ -2823,9 +2816,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartColumnChartID1c56228fce84);
+callbacks.push(drawChartColumnChartID1b212a90e9f7);
 })();
-function displayChartColumnChartID1c56228fce84() {
+function displayChartColumnChartID1b212a90e9f7() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -2846,7 +2839,7 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartColumnChartID1c56228fce84"></script><!-- divChart --><div id="ColumnChartID1c56228fce84" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartColumnChartID1b212a90e9f7"></script><!-- divChart --><div id="ColumnChartID1b212a90e9f7" style="width: 500; height: automatic;">
 
 </div>
 <div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
@@ -2859,13 +2852,13 @@ callbacks.shift()();
 <span>                yvar<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"val1"</span>, <span class="st">"val1.emphasis"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<!-- LineChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:46 2026 -->
+<!-- LineChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataLineChartID1c5629d45deb () {
+function gvisDataLineChartID1b214380e1c5 () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -2893,13 +2886,13 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartLineChartID1c5629d45deb() {
-var data = gvisDataLineChartID1c5629d45deb();
+function drawChartLineChartID1b214380e1c5() {
+var data = gvisDataLineChartID1b214380e1c5();
 var options = {};
 options["allowHtml"] = true;
 
     var chart = new google.visualization.LineChart(
-    document.getElementById('LineChartID1c5629d45deb')
+    document.getElementById('LineChartID1b214380e1c5')
     );
     chart.draw(data,options);
     
@@ -2923,9 +2916,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartLineChartID1c5629d45deb);
+callbacks.push(drawChartLineChartID1b214380e1c5);
 })();
-function displayChartLineChartID1c5629d45deb() {
+function displayChartLineChartID1b214380e1c5() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -2946,7 +2939,7 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1c5629d45deb"></script><!-- divChart --><div id="LineChartID1c5629d45deb" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1b214380e1c5"></script><!-- divChart --><div id="LineChartID1b214380e1c5" style="width: 500; height: automatic;">
 
 </div>
 <div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
@@ -2955,13 +2948,13 @@ callbacks.shift()();
 <span>                yvar<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"val1"</span>, <span class="st">"val1.emphasis"</span>, <span class="st">"val2"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<!-- LineChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:46 2026 -->
+<!-- LineChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataLineChartID1c5610caa53b () {
+function gvisDataLineChartID1b2168a7d3c () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -2993,13 +2986,13 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartLineChartID1c5610caa53b() {
-var data = gvisDataLineChartID1c5610caa53b();
+function drawChartLineChartID1b2168a7d3c() {
+var data = gvisDataLineChartID1b2168a7d3c();
 var options = {};
 options["allowHtml"] = true;
 
     var chart = new google.visualization.LineChart(
-    document.getElementById('LineChartID1c5610caa53b')
+    document.getElementById('LineChartID1b2168a7d3c')
     );
     chart.draw(data,options);
     
@@ -3023,9 +3016,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartLineChartID1c5610caa53b);
+callbacks.push(drawChartLineChartID1b2168a7d3c);
 })();
-function displayChartLineChartID1c5610caa53b() {
+function displayChartLineChartID1b2168a7d3c() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -3046,11 +3039,11 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1c5610caa53b"></script><!-- divChart --><div id="LineChartID1c5610caa53b" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1b2168a7d3c"></script><!-- divChart --><div id="LineChartID1b2168a7d3c" style="width: 500; height: automatic;">
 
 </div>
-<p>Setting the annotations style to ‘line’ allows adding little
-reference lines to the plot.</p>
+<p>Setting the annotation style to <code>'line'</code> allows you to add
+vertical reference lines to the plot.</p>
 <div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>Year<span class="op">=</span><span class="fl">2010</span><span class="op">:</span><span class="fl">2013</span>, </span>
 <span>                  Sales<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">600</span>, <span class="fl">1500</span>, <span class="fl">800</span>, <span class="fl">1000</span><span class="op">)</span>,</span>
@@ -3068,13 +3061,13 @@ reference lines to the plot.</p>
 <span>                         options<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>annotations <span class="op">=</span> <span class="st">"{style:'line'}"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<!-- LineChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:46 2026 -->
+<!-- LineChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataLineChartID1c56766bdc74 () {
+function gvisDataLineChartID1b2174015958 () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -3112,14 +3105,14 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartLineChartID1c56766bdc74() {
-var data = gvisDataLineChartID1c56766bdc74();
+function drawChartLineChartID1b2174015958() {
+var data = gvisDataLineChartID1b2174015958();
 var options = {};
 options["allowHtml"] = true;
 options["annotations"] = {style:'line'};
 
     var chart = new google.visualization.LineChart(
-    document.getElementById('LineChartID1c56766bdc74')
+    document.getElementById('LineChartID1b2174015958')
     );
     chart.draw(data,options);
     
@@ -3143,9 +3136,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartLineChartID1c56766bdc74);
+callbacks.push(drawChartLineChartID1b2174015958);
 })();
-function displayChartLineChartID1c56766bdc74() {
+function displayChartLineChartID1b2174015958() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -3166,14 +3159,14 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1c56766bdc74"></script><!-- divChart --><div id="LineChartID1c56766bdc74" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1b2174015958"></script><!-- divChart --><div id="LineChartID1b2174015958" style="width: 500; height: automatic;">
 
 </div>
-<p>Intervals help to add error bars, confidence levels, etc. Note that
-the options are set either via <code>interval</code> or
-<code>intervals</code>, if set to all intervals. The examples below give
-an indication of what can be achieved with intervals. For more details
-visit the Google <a href="https://developers.google.com/chart/interactive/docs/gallery/intervals" class="external-link">documentation</a>.</p>
+<p>Intervals help to add error bars, confidence levels and similar
+elements. Note that options are set either via <code>interval</code>
+(for individual intervals) or <code>intervals</code> (for all
+intervals). The examples below give an indication of what can be
+achieved with intervals. For more details, visit the Google <a href="https://developers.google.com/chart/interactive/docs/gallery/intervals" class="external-link">documentation</a>.</p>
 <div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>Year<span class="op">=</span><span class="fl">2013</span><span class="op">:</span><span class="fl">2014</span>, Sales<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">120</span>, <span class="fl">130</span><span class="op">)</span>, </span>
 <span>                 Sales.interval.1<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>,<span class="fl">110</span><span class="op">)</span>, </span>
@@ -3193,13 +3186,13 @@ visit the Google <a href="https://developers.google.com/chart/interactive/docs/g
 <span>                      <span class="st">'Sales.annotation'</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<!-- BarChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:46 2026 -->
+<!-- BarChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataBarChartID1c5617d8cc5c () {
+function gvisDataBarChartID1b212fb3aa55 () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -3231,13 +3224,13 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartBarChartID1c5617d8cc5c() {
-var data = gvisDataBarChartID1c5617d8cc5c();
+function drawChartBarChartID1b212fb3aa55() {
+var data = gvisDataBarChartID1b212fb3aa55();
 var options = {};
 options["allowHtml"] = true;
 
     var chart = new google.visualization.BarChart(
-    document.getElementById('BarChartID1c5617d8cc5c')
+    document.getElementById('BarChartID1b212fb3aa55')
     );
     chart.draw(data,options);
     
@@ -3261,9 +3254,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartBarChartID1c5617d8cc5c);
+callbacks.push(drawChartBarChartID1b212fb3aa55);
 })();
-function displayChartBarChartID1c5617d8cc5c() {
+function displayChartBarChartID1b212fb3aa55() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -3284,7 +3277,7 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartBarChartID1c5617d8cc5c"></script><!-- divChart --><div id="BarChartID1c5617d8cc5c" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartBarChartID1b212fb3aa55"></script><!-- divChart --><div id="BarChartID1b212fb3aa55" style="width: 500; height: automatic;">
 
 </div>
 <div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
@@ -3296,13 +3289,13 @@ callbacks.shift()();
 <span>               options<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>series<span class="op">=</span><span class="st">"[{color:'purple'}]"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<!-- LineChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:46 2026 -->
+<!-- LineChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataLineChartID1c566dbff707 () {
+function gvisDataLineChartID1b21a4f5ba0 () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -3328,14 +3321,14 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartLineChartID1c566dbff707() {
-var data = gvisDataLineChartID1c566dbff707();
+function drawChartLineChartID1b21a4f5ba0() {
+var data = gvisDataLineChartID1b21a4f5ba0();
 var options = {};
 options["allowHtml"] = true;
 options["series"] = [{color:'purple'}];
 
     var chart = new google.visualization.LineChart(
-    document.getElementById('LineChartID1c566dbff707')
+    document.getElementById('LineChartID1b21a4f5ba0')
     );
     chart.draw(data,options);
     
@@ -3359,9 +3352,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartLineChartID1c566dbff707);
+callbacks.push(drawChartLineChartID1b21a4f5ba0);
 })();
-function displayChartLineChartID1c566dbff707() {
+function displayChartLineChartID1b21a4f5ba0() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -3382,7 +3375,7 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1c566dbff707"></script><!-- divChart --><div id="LineChartID1c566dbff707" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1b21a4f5ba0"></script><!-- divChart --><div id="LineChartID1b21a4f5ba0" style="width: 500; height: automatic;">
 
 </div>
 <div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
@@ -3403,13 +3396,13 @@ callbacks.shift()();
 <span><span class="st">        }"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<!-- LineChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:46 2026 -->
+<!-- LineChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataLineChartID1c5653e0f184 () {
+function gvisDataLineChartID1b2156b809bf () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -3441,8 +3434,8 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartLineChartID1c5653e0f184() {
-var data = gvisDataLineChartID1c5653e0f184();
+function drawChartLineChartID1b2156b809bf() {
+var data = gvisDataLineChartID1b2156b809bf();
 var options = {};
 options["allowHtml"] = true;
 options["series"] = [{color:'purple'}];
@@ -3455,7 +3448,7 @@ options["interval"] = {
         };
 
     var chart = new google.visualization.LineChart(
-    document.getElementById('LineChartID1c5653e0f184')
+    document.getElementById('LineChartID1b2156b809bf')
     );
     chart.draw(data,options);
     
@@ -3479,9 +3472,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartLineChartID1c5653e0f184);
+callbacks.push(drawChartLineChartID1b2156b809bf);
 })();
-function displayChartLineChartID1c5653e0f184() {
+function displayChartLineChartID1b2156b809bf() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -3502,7 +3495,7 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1c5653e0f184"></script><!-- divChart --><div id="LineChartID1c5653e0f184" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1b2156b809bf"></script><!-- divChart --><div id="LineChartID1b2156b809bf" style="width: 500; height: automatic;">
 
 </div>
 <div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
@@ -3522,13 +3515,13 @@ callbacks.shift()();
 <span>                             <span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<!-- LineChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:46 2026 -->
+<!-- LineChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataLineChartID1c561492a77a () {
+function gvisDataLineChartID1b2144793486 () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -3560,8 +3553,8 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartLineChartID1c561492a77a() {
-var data = gvisDataLineChartID1c561492a77a();
+function drawChartLineChartID1b2144793486() {
+var data = gvisDataLineChartID1b2144793486();
 var options = {};
 options["allowHtml"] = true;
 options["series"] = [{color:'purple'}];
@@ -3572,7 +3565,7 @@ options["interval"] = {
                                'i2': { 'color': '#E49307', 'style':'bars', 'barWidth':0, 'lineWidth':4, 'pointSize':10, 'fillOpacity':1 }};
 
     var chart = new google.visualization.LineChart(
-    document.getElementById('LineChartID1c561492a77a')
+    document.getElementById('LineChartID1b2144793486')
     );
     chart.draw(data,options);
     
@@ -3596,9 +3589,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartLineChartID1c561492a77a);
+callbacks.push(drawChartLineChartID1b2144793486);
 })();
-function displayChartLineChartID1c561492a77a() {
+function displayChartLineChartID1b2144793486() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -3619,12 +3612,11 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1c561492a77a"></script><!-- divChart --><div id="LineChartID1c561492a77a" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartLineChartID1b2144793486"></script><!-- divChart --><div id="LineChartID1b2144793486" style="width: 500; height: automatic;">
 
 </div>
-<p>The tool tips in geo charts need a little work around, a
-<code>Tooltip.header</code> variable has to be set to an empty
-string:</p>
+<p>Tooltips in geo charts require a small workaround: a
+<code>Tooltip.header</code> variable must be set to an empty string:</p>
 <div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">Exports</span><span class="op">$</span><span class="va">Profit.tooltip</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"&lt;b&gt;Test&lt;/b&gt;"</span>, <span class="va">Exports</span><span class="op">$</span><span class="va">Profit</span><span class="op">)</span></span>
 <span><span class="va">Exports</span><span class="op">$</span><span class="va">Tooltip.header</span> <span class="op">&lt;-</span> <span class="st">""</span></span>
@@ -3636,13 +3628,13 @@ string:</p>
 <span>  options <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>tooltip <span class="op">=</span> <span class="st">"{isHtml: true}"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">GeoTooltip</span><span class="op">)</span></span></code></pre></div>
-<!-- GeoChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:46 2026 -->
+<!-- GeoChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataGeoChartID1c56575e1a5e () {
+function gvisDataGeoChartID1b2111cfeb37 () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -3716,15 +3708,15 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartGeoChartID1c56575e1a5e() {
-var data = gvisDataGeoChartID1c56575e1a5e();
+function drawChartGeoChartID1b2111cfeb37() {
+var data = gvisDataGeoChartID1b2111cfeb37();
 var options = {};
 options["width"] = 556;
 options["height"] = 347;
 options["tooltip"] = {isHtml: true};
 
     var chart = new google.visualization.GeoChart(
-    document.getElementById('GeoChartID1c56575e1a5e')
+    document.getElementById('GeoChartID1b2111cfeb37')
     );
     chart.draw(data,options);
     
@@ -3748,9 +3740,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartGeoChartID1c56575e1a5e);
+callbacks.push(drawChartGeoChartID1b2111cfeb37);
 })();
-function displayChartGeoChartID1c56575e1a5e() {
+function displayChartGeoChartID1b2111cfeb37() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -3771,20 +3763,20 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGeoChartID1c56575e1a5e"></script><!-- divChart --><div id="GeoChartID1c56575e1a5e" style="width: 556; height: 347;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGeoChartID1b2111cfeb37"></script><!-- divChart --><div id="GeoChartID1b2111cfeb37" style="width: 556; height: 347;">
 
 </div>
 </div>
 <div class="section level2">
 <h2 id="beyond-r">Beyond R<a class="anchor" aria-label="anchor" href="#beyond-r"></a>
 </h2>
-<p>In this section we present ideas which go beyond the usual coding in
-R and are somewhat experimental.</p>
+<p>In this section, we present ideas that go beyond standard R coding
+and are somewhat experimental.</p>
 <div class="section level3">
 <h3 id="registering-to-catch-events">Registering to catch events<a class="anchor" aria-label="anchor" href="#registering-to-catch-events"></a>
 </h3>
 <p>Google visualisations can fire and receive <a href="https://developers.google.com/chart/interactive/docs/events" class="external-link">events</a>.
-It exposes the following two JavaScript methods:</p>
+The API exposes the following two JavaScript methods:</p>
 <ul>
 <li>
 <code>google.visualization.events.trigger()</code> fires an
@@ -3793,8 +3785,8 @@ event,</li>
 <code>google.visualization.events.addListener()</code> listens for
 events.</li>
 </ul>
-<p>Here is an example of registering to receive the selection event from
-the Google documentation:</p>
+<p>Here is an example from the Google documentation of registering to
+receive a selection event:</p>
 <pre><code>var table = new google.visualization.Table(document.getElementById('table_div'));
 table.draw(data, options);
 google.visualization.events.addListener(table, 'select', selectHandler);
@@ -3802,14 +3794,16 @@ google.visualization.events.addListener(table, 'select', selectHandler);
 function selectHandler() {
   alert('A table row was selected');
 }</code></pre>
-<p>We will only deal with this special case of a ‘select’ event of the
-‘addListner’ method. This event is available for most visualisations and
-acts on user interactions, e.g. user selection clicks.</p>
-<p>The ‘addListener’ method expects JavaScript code, which can be
-embedded into a gvis-object via <code>options</code> as (undocumented)
-parameter <code>gvis.listener.jscode</code>.</p>
+<p>Here, we only cover the special case of the <code>'select'</code>
+event using the <code>addListener</code> method. This event is available
+for most visualisations and responds to user interactions, such as
+selection clicks.</p>
+<p>The <code>addListener</code> method expects JavaScript code, which
+can be embedded into a <code>gvis</code> object via <code>options</code>
+using the (undocumented) <code>gvis.listener.jscode</code>
+parameter.</p>
 <p>Here are some examples:</p>
-<p>Look up the selected item in Wikipedia:</p>
+<p>Look up the selected item on Wikipedia:</p>
 <div class="sourceCode" id="cb55"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">jscode</span> <span class="op">&lt;-</span> <span class="st">"window.open('https://en.wikipedia.org/wiki/' </span></span>
 <span><span class="st">                  + data.getValue(chart.getSelection()[0].row,0)); "</span></span>
@@ -3818,13 +3812,13 @@ parameter <code>gvis.listener.jscode</code>.</p>
 <span>                 options<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>dataMode<span class="op">=</span><span class="st">"regions"</span>, </span>
 <span>                              gvis.listener.jscode<span class="op">=</span><span class="va">jscode</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">J1</span><span class="op">)</span></span></code></pre></div>
-<!-- GeoChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:46 2026 -->
+<!-- GeoChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataGeoChartID1c564bf2f1e8 () {
+function gvisDataGeoChartID1b21743fe60f () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -3887,21 +3881,21 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartGeoChartID1c564bf2f1e8() {
-var data = gvisDataGeoChartID1c564bf2f1e8();
+function drawChartGeoChartID1b21743fe60f() {
+var data = gvisDataGeoChartID1b21743fe60f();
 var options = {};
 options["width"] = 556;
 options["height"] = 347;
 options["dataMode"] = "regions";
 
     var chart = new google.visualization.GeoChart(
-    document.getElementById('GeoChartID1c564bf2f1e8')
+    document.getElementById('GeoChartID1b21743fe60f')
     );
     chart.draw(data,options);
     
 
-    google.visualization.events.addListener(chart, 'select',gvisListenerGeoChartID1c564bf2f1e8);
-    function gvisListenerGeoChartID1c564bf2f1e8() {
+    google.visualization.events.addListener(chart, 'select',gvisListenerGeoChartID1b21743fe60f);
+    function gvisListenerGeoChartID1b21743fe60f() {
     window.open('https://en.wikipedia.org/wiki/' 
                   + data.getValue(chart.getSelection()[0].row,0)); 
     }
@@ -3925,9 +3919,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartGeoChartID1c564bf2f1e8);
+callbacks.push(drawChartGeoChartID1b21743fe60f);
 })();
-function displayChartGeoChartID1c564bf2f1e8() {
+function displayChartGeoChartID1b21743fe60f() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -3948,15 +3942,15 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGeoChartID1c564bf2f1e8"></script><!-- divChart --><div id="GeoChartID1c564bf2f1e8" style="width: 556; height: 347;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGeoChartID1b21743fe60f"></script><!-- divChart --><div id="GeoChartID1b21743fe60f" style="width: 556; height: 347;">
 
 </div>
-<p>In the same way we can use the code in other charts, e.g. org- or
-line charts:</p>
+<p>In the same way, we can use this code in other charts, such as
+organisation or line charts:</p>
 <div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="../reference/gvisOrgChart.html">gvisOrgChart</a></span><span class="op">(</span><span class="va">Regions</span>,  options<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>gvis.listener.jscode<span class="op">=</span><span class="va">jscode</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="../reference/gvisLineChart.html">gvisLineChart</a></span><span class="op">(</span><span class="va">Regions</span><span class="op">[</span>,<span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">3</span><span class="op">)</span><span class="op">]</span>, options<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>gvis.listener.jscode<span class="op">=</span><span class="va">jscode</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p>In the following more advanced example the selected value of a table
+<p>In the following more advanced example, the selected value of a table
 is displayed in a message box:</p>
 <div class="sourceCode" id="cb57"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">jscode</span> <span class="op">&lt;-</span> <span class="st">"</span></span>
@@ -3968,13 +3962,13 @@ is displayed in a message box:</p>
 <span><span class="va">J2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gvisTable.html">gvisTable</a></span><span class="op">(</span><span class="va">Population</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>,<span class="op">]</span>, </span>
 <span>                options<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>gvis.listener.jscode<span class="op">=</span><span class="va">jscode</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">J2</span><span class="op">)</span></span></code></pre></div>
-<!-- Table generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:46 2026 -->
+<!-- Table generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataTableID1c562b4c1b34 () {
+function gvisDataTableID1b2118c93527 () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -4036,19 +4030,19 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartTableID1c562b4c1b34() {
-var data = gvisDataTableID1c562b4c1b34();
+function drawChartTableID1b2118c93527() {
+var data = gvisDataTableID1b2118c93527();
 var options = {};
 options["allowHtml"] = true;
 
     var chart = new google.visualization.Table(
-    document.getElementById('TableID1c562b4c1b34')
+    document.getElementById('TableID1b2118c93527')
     );
     chart.draw(data,options);
     
 
-    google.visualization.events.addListener(chart, 'select',gvisListenerTableID1c562b4c1b34);
-    function gvisListenerTableID1c562b4c1b34() {
+    google.visualization.events.addListener(chart, 'select',gvisListenerTableID1b2118c93527);
+    function gvisListenerTableID1b2118c93527() {
     
        var sel = chart.getSelection();
        var row = sel[0].row;
@@ -4076,9 +4070,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartTableID1c562b4c1b34);
+callbacks.push(drawChartTableID1b2118c93527);
 })();
-function displayChartTableID1c562b4c1b34() {
+function displayChartTableID1b2118c93527() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -4099,29 +4093,29 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartTableID1c562b4c1b34"></script><!-- divChart --><div id="TableID1c562b4c1b34" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartTableID1b2118c93527"></script><!-- divChart --><div id="TableID1b2118c93527" style="width: 500; height: automatic;">
 
 </div>
-<p>For more details see the <code>demo(EventListener)</code> and <a href="https://developers.google.com/chart/interactive/docs/reference" class="external-link">Google
+<p>For more details, see <code>demo(EventListener)</code> and the <a href="https://developers.google.com/chart/interactive/docs/reference" class="external-link">Google
 Charts Reference</a>.</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="frequent-ask-questions-faq">Frequent ask questions – FAQ<a class="anchor" aria-label="anchor" href="#frequent-ask-questions-faq"></a>
+<h2 id="frequently-asked-questions-faq">Frequently asked questions – FAQ<a class="anchor" aria-label="anchor" href="#frequently-asked-questions-faq"></a>
 </h2>
 <div class="section level3">
-<h3 id="is-there-an-alternative-for-the-flash-based-motion-chart">Is there an alternative for the Flash based motion chart<a class="anchor" aria-label="anchor" href="#is-there-an-alternative-for-the-flash-based-motion-chart"></a>
+<h3 id="is-there-an-alternative-to-the-flash-based-motion-chart">Is there an alternative to the Flash-based motion chart?<a class="anchor" aria-label="anchor" href="#is-there-an-alternative-to-the-flash-based-motion-chart"></a>
 </h3>
-<p>Other R packages provide alternatives to the Flash based Google
-motion chart, such as <a href="https://plotly.com/r/animations/#mulitple-trace-animations" class="external-link">plotly</a>,
-<a href="https://gganimate.com" class="external-link">gganimate</a></p>
+<p>Other R packages provide alternatives to the Flash-based Google
+motion chart, such as <a href="https://plotly.com/r/animations/#mulitple-trace-animations" class="external-link">plotly</a>
+and <a href="https://gganimate.com" class="external-link">gganimate</a>.</p>
 </div>
 <div class="section level3">
 <h3 id="can-i-use-googlevis-output-in-pdf-files">Can I use googleVis output in PDF files?<a class="anchor" aria-label="anchor" href="#can-i-use-googlevis-output-in-pdf-files"></a>
 </h3>
 <p>No, not directly. The Google Charts API is designed for dynamic web
-output on your screen and not on paper.</p>
-<p>For further details see Google’s online documentation on <a href="https://developers.google.com/chart/interactive/docs/printing" class="external-link">printing
+output on screen rather than on paper.</p>
+<p>For further details, see Google’s online documentation on <a href="https://developers.google.com/chart/interactive/docs/printing" class="external-link">printing
 PNG charts</a>.</p>
 </div>
 <div class="section level3">
@@ -4135,16 +4129,16 @@ and cannot be changed by the user.</p>
 directory?<a class="anchor" aria-label="anchor" href="#why-cant-i-see-motion-charts-when-i-open-them-from-a-local-directory"></a>
 </h3>
 <p>Note that Flash charts may not work when loaded as a local file due
-to security settings, and therefore require to be displayed via a web
+to security settings, and therefore need to be displayed via a web
 server. However, you can overcome this issue by changing your Flash
-security settings. Tony Breyal posted the following solution on
-stackoverflow.com:</p>
+security settings. Tony Breyal posted the following solution on Stack
+Overflow:</p>
 <ol style="list-style-type: decimal">
 <li>Go to <a href="https://www.macromedia.com/support/documentation/en/flashplayer/help/settings_manager04.html" class="external-link uri">https://www.macromedia.com/support/documentation/en/flashplayer/help/settings_manager04.html</a>
 </li>
-<li>Click on the dropbox which says ’Edit location’ and choose ’add
-location’</li>
-<li>Click ’browse for folder’</li>
+<li>Click on the drop-down menu that says ‘Edit location’ and choose
+‘Add location’</li>
+<li>Click ‘Browse for folder’</li>
 <li>Choose the folder in which you saved your HTML file</li>
 <li>Click OK</li>
 </ol>
@@ -4152,27 +4146,25 @@ location’</li>
 <div class="section level3">
 <h3 id="why-cant-i-see-motion-charts-on-my-ipadiphone">Why can’t I see motion charts on my iPad/iPhone?<a class="anchor" aria-label="anchor" href="#why-cant-i-see-motion-charts-on-my-ipadiphone"></a>
 </h3>
-<p>Motion charts (also geo maps and annotated time lines) are rendered
-in your browser using Flash, unlike most other charts which use HTML5.
-Unfortunately, Flash is not directly supported on iOS devices such as
-iPads and iPhones.</p>
+<p>Motion charts (as well as geo maps and annotated timelines) are
+rendered in your browser using Flash, unlike most other charts, which
+use HTML5. Unfortunately, Flash is not directly supported on iOS devices
+such as iPads and iPhones.</p>
 </div>
 <div class="section level3">
-<h3 id="how-can-i-set-axes-limits-with-googlevis">How can I set axes limits with googleVis?<a class="anchor" aria-label="anchor" href="#how-can-i-set-axes-limits-with-googlevis"></a>
+<h3 id="how-can-i-set-axis-limits-with-googlevis">How can I set axis limits with googleVis?<a class="anchor" aria-label="anchor" href="#how-can-i-set-axis-limits-with-googlevis"></a>
 </h3>
 <p>Unfortunately, there are no arguments such as <code>ylim</code> and
-<code>xlim</code>. Instead, the Google Charts axes options are set via
+<code>xlim</code>. Instead, Google Charts axis options are set via
 <code>hAxes</code> and <code>vAxes</code>, with ‘h’ and ‘v’ indicating
-the horizontal and vertical axis. More precisely, we have to set
-<code>viewWindowMode:'explicit'</code> and set the
-<code>viewWindow</code> to the desired <code>min</code> and
-<code>max</code> values. Additionally, we have to wrap all of this in
-<code>[{}]</code> brackets as those settings are sub options of
-<code>h/vAxes</code>. There are also options <code>minValue</code> and
-<code>maxValue</code>, but they only allow you to extend the axes
-ranges.</p>
-<p>Here is a minimal example, setting the y-axis limits from 0 to
-10:</p>
+the horizontal and vertical axes. More precisely, we need to set
+<code>viewWindowMode:'explicit'</code> and set <code>viewWindow</code>
+to the desired <code>min</code> and <code>max</code> values.
+Additionally, we must wrap all of this in <code>[{}]</code> brackets, as
+these settings are sub-options of <code>h/vAxes</code>. There are also
+<code>minValue</code> and <code>maxValue</code> options, but they only
+allow you to extend the axis ranges.</p>
+<p>Here is a minimal example setting the y-axis limits from 0 to 10:</p>
 <div class="sourceCode" id="cb58"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x<span class="op">=</span><span class="va">LETTERS</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">]</span>, </span>
 <span>                  y<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">4</span>, <span class="op">-</span><span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">4</span>, <span class="fl">3</span>, <span class="fl">8</span>, <span class="fl">15</span>, <span class="fl">10</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
@@ -4183,8 +4175,8 @@ ranges.</p>
 <span>                        title<span class="op">=</span><span class="st">"y-limits set from 0 to 10"</span><span class="op">)</span>,</span>
 <span>            chartid<span class="op">=</span><span class="st">"area1ylim"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">area1</span><span class="op">)</span></span></code></pre></div>
-<!-- AreaChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:46 2026 -->
+<!-- AreaChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
@@ -4307,11 +4299,11 @@ callbacks.shift()();
 <h3 id="how-do-i-deal-with-apostrophes-in-column-names">How do I deal with apostrophes in column names?<a class="anchor" aria-label="anchor" href="#how-do-i-deal-with-apostrophes-in-column-names"></a>
 </h3>
 <p>The googleVis package converts data frames into JSON objects. The
-column names of the resulting JSON tables are encapsulated with single
-speech marks.</p>
-<p>Hence apostrophes in column names of your input data frame have to be
-encapsulated by a double backslash.</p>
-<p>Here is a little example:</p>
+column names of the resulting JSON tables are enclosed in single
+quotation marks.</p>
+<p>Hence, apostrophes in column names of your input data frame must be
+escaped with a double backslash.</p>
+<p>Here is a short example:</p>
 <div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span><span class="st">"Year"</span><span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'2009'</span>, <span class="st">'2010'</span><span class="op">)</span>, </span>
 <span>                 <span class="st">"Alice\\'s salary"</span><span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">86.1</span>, <span class="fl">93.3</span><span class="op">)</span>, </span>
@@ -4321,13 +4313,13 @@ encapsulated by a double backslash.</p>
 <span>                            title<span class="op">=</span><span class="st">"Salary"</span>,</span>
 <span>                            legend<span class="op">=</span><span class="st">"{position:'bottom'}"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">gchart</span><span class="op">)</span></span></code></pre></div>
-<!-- ColumnChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-<!-- Sat Dec 26 20:40:46 2026 -->
+<!-- ColumnChart generated in R 4.6.2 by googleVis 0.7.4 package -->
+<!-- Sat Dec 26 20:45:03 2026 -->
 <!-- jsHeader -->
 <script type="text/javascript">
  
 // jsData 
-function gvisDataColumnChartID1c5619138f9c () {
+function gvisDataColumnChartID1b215cb7821c () {
 var data = new google.visualization.DataTable();
 var datajson =
 [
@@ -4350,8 +4342,8 @@ return(data);
 }
  
 // jsDrawChart
-function drawChartColumnChartID1c5619138f9c() {
-var data = gvisDataColumnChartID1c5619138f9c();
+function drawChartColumnChartID1b215cb7821c() {
+var data = gvisDataColumnChartID1b215cb7821c();
 var options = {};
 options["allowHtml"] = true;
 options["vAxis"] = {baseline:0};
@@ -4359,7 +4351,7 @@ options["title"] = "Salary";
 options["legend"] = {position:'bottom'};
 
     var chart = new google.visualization.ColumnChart(
-    document.getElementById('ColumnChartID1c5619138f9c')
+    document.getElementById('ColumnChartID1b215cb7821c')
     );
     chart.draw(data,options);
     
@@ -4383,9 +4375,9 @@ if (newPackage)
   pkgs.push(chartid);
   
 // Add the drawChart function to the global list of callbacks
-callbacks.push(drawChartColumnChartID1c5619138f9c);
+callbacks.push(drawChartColumnChartID1b215cb7821c);
 })();
-function displayChartColumnChartID1c5619138f9c() {
+function displayChartColumnChartID1b215cb7821c() {
   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
   window.clearTimeout(window.__gvisLoad);
@@ -4406,33 +4398,33 @@ callbacks.shift()();
 }
  
 // jsFooter
-</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartColumnChartID1c5619138f9c"></script><!-- divChart --><div id="ColumnChartID1c5619138f9c" style="width: 500; height: automatic;">
+</script><!-- jsChart --><script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartColumnChartID1b215cb7821c"></script><!-- divChart --><div id="ColumnChartID1b215cb7821c" style="width: 500; height: automatic;">
 
 </div>
 </div>
 <div class="section level3">
 <h3 id="how-can-i-change-the-look-and-feel-of-the-charts">How can I change the look and feel of the charts?<a class="anchor" aria-label="anchor" href="#how-can-i-change-the-look-and-feel-of-the-charts"></a>
 </h3>
-<p>The charts have a lot of options which allow you to change the look
-and feel of the output, see the help files for more details. However,
+<p>The charts have many options that allow you to change the look and
+feel of the output; see the help files for more details. However,
 googleVis provides only an interface to the Google Charts API. If you
-have specific questions to the charts then please ask the <a href="https://groups.google.com/d/forum/google-visualization-api" class="external-link">Google
+have specific questions about the charts, please ask in the <a href="https://groups.google.com/d/forum/google-visualization-api" class="external-link">Google
 Visualisation API newsgroup</a>.</p>
-<p>For frequent ask questions regarding the API check: <a href="https://developers.google.com/chart/interactive/faq" class="external-link uri">https://developers.google.com/chart/interactive/faq</a>.</p>
+<p>For frequently asked questions regarding the API, see: <a href="https://developers.google.com/chart/interactive/faq" class="external-link uri">https://developers.google.com/chart/interactive/faq</a>.</p>
 </div>
 <div class="section level3">
 <h3 id="is-it-possible-to-use-googlevis-in-corporate-work">Is it possible to use googleVis in corporate work?<a class="anchor" aria-label="anchor" href="#is-it-possible-to-use-googlevis-in-corporate-work"></a>
 </h3>
 <p>Review the <a href="https://developers.google.com/terms/" class="external-link">Google
-Terms of Service</a> and get in touch with your colleagues in IT /
-Legal. If in doubt contact Google directly.</p>
+Terms of Service</a> and get in touch with your colleagues in IT or
+Legal. If in doubt, contact Google directly.</p>
 </div>
 </div>
 <div class="section level2">
 <h2 id="bugs-and-issues">Bugs and issues<a class="anchor" aria-label="anchor" href="#bugs-and-issues"></a>
 </h2>
-<p>Should you find any issues or bugs with googleVis, then please drop
-us a line or add them to our issues list: (<a href="https://github.com/mages/googleVis/issues" class="external-link uri">https://github.com/mages/googleVis/issues</a>)</p>
+<p>Should you find any issues or bugs with googleVis, please drop us a
+line or add them to our issues list: <a href="https://github.com/mages/googleVis/issues" class="external-link uri">https://github.com/mages/googleVis/issues</a></p>
 </div>
 <div class="section level2">
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>

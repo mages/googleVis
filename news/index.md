@@ -1,6 +1,14 @@
 # Changelog
 
-## googleVis 0.7.2
+## googleVis 0.7.4
+
+- Fixed typos in package vignette
+- Fix Date and POSIXt option serialization in gvisOptions. Thanks to
+  Mark Colley
+
+## googleVis 0.7.3
+
+CRAN release: 2024-05-25
 
 - Minor changes to comply with new CRAN checks
 
