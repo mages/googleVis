@@ -191,12 +191,12 @@ M <- gvisMotionChart(Fruits, "Fruit", "Year")
 str(M)
 #> List of 3
 #>  $ type   : chr "MotionChart"
-#>  $ chartid: chr "MotionChartID19496ab00671"
+#>  $ chartid: chr "MotionChartID18df185cd3ba"
 #>  $ html   :List of 4
 #>   ..$ header : chr "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"\n  \"https://www.w3.org/TR/xhtml1/DTD/xhtml1-strict."| __truncated__
-#>   ..$ chart  : Named chr [1:7] "<!-- MotionChart generated in R 4.6.2 by googleVis 0.7.4 package -->\n<!-- Sat Dec 26 21:05:07 2026 -->\n\n\n<!"| __truncated__ "\n// jsData \nfunction gvisDataMotionChartID19496ab00671 () {\nvar data = new google.visualization.DataTable();"| __truncated__ "\n// jsDrawChart\nfunction drawChartMotionChartID19496ab00671() {\nvar data = gvisDataMotionChartID19496ab00671"| __truncated__ "\n// jsDisplayChart\n(function() {\nvar pkgs = window.__gvisPackages = window.__gvisPackages || [];\nvar callba"| __truncated__ ...
+#>   ..$ chart  : Named chr [1:7] "<!-- MotionChart generated in R 4.6.2 by googleVis 0.7.4 package -->\n<!-- Sat Dec 26 21:13:51 2026 -->\n\n\n<!"| __truncated__ "\n// jsData \nfunction gvisDataMotionChartID18df185cd3ba () {\nvar data = new google.visualization.DataTable();"| __truncated__ "\n// jsDrawChart\nfunction drawChartMotionChartID18df185cd3ba() {\nvar data = gvisDataMotionChartID18df185cd3ba"| __truncated__ "\n// jsDisplayChart\n(function() {\nvar pkgs = window.__gvisPackages = window.__gvisPackages || [];\nvar callba"| __truncated__ ...
 #>   .. ..- attr(*, "names")= chr [1:7] "jsHeader" "jsData" "jsDrawChart" "jsDisplayChart" ...
-#>   ..$ caption: chr "<div><span>Data: Fruits &#8226; Chart ID: <a href=\"Chart_MotionChartID19496ab00671.html\">MotionChartID19496ab"| __truncated__
+#>   ..$ caption: chr "<div><span>Data: Fruits &#8226; Chart ID: <a href=\"Chart_MotionChartID18df185cd3ba.html\">MotionChartID18df185"| __truncated__
 #>   ..$ footer : chr "\n<!-- htmlFooter -->\n<span> \n  R version 4.6.2 (2026-10-29) \n  &#8226; <a href=\"https://developers.google."| __truncated__
 #>  - attr(*, "class")= chr [1:2] "gvis" "list"
 ## The output for a complete web page
@@ -205,7 +205,7 @@ M
 #>   "https://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 #> <html xmlns="https://www.w3.org/1999/xhtml">
 #> <head>
-#> <title>MotionChartID19496ab00671</title>
+#> <title>MotionChartID18df185cd3ba</title>
 #> <meta http-equiv="content-type" content="text/html;charset=utf-8" />
 #> <style type="text/css">
 #> body {
@@ -221,14 +221,14 @@ M
 #> </head>
 #> <body>
 #>  <!-- MotionChart generated in R 4.6.2 by googleVis 0.7.4 package -->
-#> <!-- Sat Dec 26 21:05:07 2026 -->
+#> <!-- Sat Dec 26 21:13:51 2026 -->
 #> 
 #> 
 #> <!-- jsHeader -->
 #> <script type="text/javascript">
 #>  
 #> // jsData 
-#> function gvisDataMotionChartID19496ab00671 () {
+#> function gvisDataMotionChartID18df185cd3ba () {
 #> var data = new google.visualization.DataTable();
 #> var datajson =
 #> [
@@ -326,8 +326,8 @@ M
 #> }
 #>  
 #> // jsDrawChart
-#> function drawChartMotionChartID19496ab00671() {
-#> var data = gvisDataMotionChartID19496ab00671();
+#> function drawChartMotionChartID18df185cd3ba() {
+#> var data = gvisDataMotionChartID18df185cd3ba();
 #> var options = {};
 #> options["width"] = 600;
 #> options["height"] = 500;
@@ -335,7 +335,7 @@ M
 #> 
 #> 
 #>     var chart = new google.visualization.MotionChart(
-#>     document.getElementById('MotionChartID19496ab00671')
+#>     document.getElementById('MotionChartID18df185cd3ba')
 #>     );
 #>     chart.draw(data,options);
 #>     
@@ -359,9 +359,9 @@ M
 #>   pkgs.push(chartid);
 #>   
 #> // Add the drawChart function to the global list of callbacks
-#> callbacks.push(drawChartMotionChartID19496ab00671);
+#> callbacks.push(drawChartMotionChartID18df185cd3ba);
 #> })();
-#> function displayChartMotionChartID19496ab00671() {
+#> function displayChartMotionChartID18df185cd3ba() {
 #>   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
 #>   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
 #>   window.clearTimeout(window.__gvisLoad);
@@ -385,14 +385,14 @@ M
 #> </script>
 #>  
 #> <!-- jsChart -->  
-#> <script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartMotionChartID19496ab00671"></script>
+#> <script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartMotionChartID18df185cd3ba"></script>
 #>  
 #> <!-- divChart -->
 #>   
-#> <div id="MotionChartID19496ab00671" 
+#> <div id="MotionChartID18df185cd3ba" 
 #>   style="width: 600; height: 500;">
 #> </div>
-#>  <div><span>Data: Fruits &#8226; Chart ID: <a href="Chart_MotionChartID19496ab00671.html">MotionChartID19496ab00671</a> &#8226; <a href="https://mages.github.io/googleVis/">googleVis-0.7.4</a></span><br /> 
+#>  <div><span>Data: Fruits &#8226; Chart ID: <a href="Chart_MotionChartID18df185cd3ba.html">MotionChartID18df185cd3ba</a> &#8226; <a href="https://mages.github.io/googleVis/">googleVis-0.7.4</a></span><br /> 
 #> <!-- htmlFooter -->
 #> <span> 
 #>   R version 4.6.2 (2026-10-29) 
@@ -404,31 +404,31 @@ M
 ## Access only the plot,
 M$html$chart
 #>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                jsHeader 
-#>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   "<!-- MotionChart generated in R 4.6.2 by googleVis 0.7.4 package -->\n<!-- Sat Dec 26 21:05:07 2026 -->\n\n\n<!-- jsHeader -->\n<script type=\"text/javascript\">\n" 
+#>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   "<!-- MotionChart generated in R 4.6.2 by googleVis 0.7.4 package -->\n<!-- Sat Dec 26 21:13:51 2026 -->\n\n\n<!-- jsHeader -->\n<script type=\"text/javascript\">\n" 
 #>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  jsData 
-#>                                                                                                                                                                                                                                                                                                                      "\n// jsData \nfunction gvisDataMotionChartID19496ab00671 () {\nvar data = new google.visualization.DataTable();\nvar datajson =\n[\n [\n\"Apples\",\n2008,\n\"West\",\n98,\n78,\n20,\n\"2008-12-31\"\n],\n[\n\"Apples\",\n2009,\n\"West\",\n111,\n79,\n32,\n\"2009-12-31\"\n],\n[\n\"Apples\",\n2010,\n\"West\",\n89,\n76,\n13,\n\"2010-12-31\"\n],\n[\n\"Oranges\",\n2008,\n\"East\",\n96,\n81,\n15,\n\"2008-12-31\"\n],\n[\n\"Bananas\",\n2008,\n\"East\",\n85,\n76,\n9,\n\"2008-12-31\"\n],\n[\n\"Oranges\",\n2009,\n\"East\",\n93,\n80,\n13,\n\"2009-12-31\"\n],\n[\n\"Bananas\",\n2009,\n\"East\",\n94,\n78,\n16,\n\"2009-12-31\"\n],\n[\n\"Oranges\",\n2010,\n\"East\",\n98,\n91,\n7,\n\"2010-12-31\"\n],\n[\n\"Bananas\",\n2010,\n\"East\",\n81,\n71,\n10,\n\"2010-12-31\"\n] \n];\ndata.addColumn('string','Fruit');\ndata.addColumn('number','Year');\ndata.addColumn('string','Location');\ndata.addColumn('number','Sales');\ndata.addColumn('number','Expenses');\ndata.addColumn('number','Profit');\ndata.addColumn('string','Date');\ndata.addRows(datajson);\nreturn(data);\n}\n" 
+#>                                                                                                                                                                                                                                                                                                                      "\n// jsData \nfunction gvisDataMotionChartID18df185cd3ba () {\nvar data = new google.visualization.DataTable();\nvar datajson =\n[\n [\n\"Apples\",\n2008,\n\"West\",\n98,\n78,\n20,\n\"2008-12-31\"\n],\n[\n\"Apples\",\n2009,\n\"West\",\n111,\n79,\n32,\n\"2009-12-31\"\n],\n[\n\"Apples\",\n2010,\n\"West\",\n89,\n76,\n13,\n\"2010-12-31\"\n],\n[\n\"Oranges\",\n2008,\n\"East\",\n96,\n81,\n15,\n\"2008-12-31\"\n],\n[\n\"Bananas\",\n2008,\n\"East\",\n85,\n76,\n9,\n\"2008-12-31\"\n],\n[\n\"Oranges\",\n2009,\n\"East\",\n93,\n80,\n13,\n\"2009-12-31\"\n],\n[\n\"Bananas\",\n2009,\n\"East\",\n94,\n78,\n16,\n\"2009-12-31\"\n],\n[\n\"Oranges\",\n2010,\n\"East\",\n98,\n91,\n7,\n\"2010-12-31\"\n],\n[\n\"Bananas\",\n2010,\n\"East\",\n81,\n71,\n10,\n\"2010-12-31\"\n] \n];\ndata.addColumn('string','Fruit');\ndata.addColumn('number','Year');\ndata.addColumn('string','Location');\ndata.addColumn('number','Sales');\ndata.addColumn('number','Expenses');\ndata.addColumn('number','Profit');\ndata.addColumn('string','Date');\ndata.addRows(datajson);\nreturn(data);\n}\n" 
 #>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             jsDrawChart 
-#>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 "\n// jsDrawChart\nfunction drawChartMotionChartID19496ab00671() {\nvar data = gvisDataMotionChartID19496ab00671();\nvar options = {};\noptions[\"width\"] = 600;\noptions[\"height\"] = 500;\noptions[\"state\"] = \"\";\n\n\n    var chart = new google.visualization.MotionChart(\n    document.getElementById('MotionChartID19496ab00671')\n    );\n    chart.draw(data,options);\n    \n\n}\n  \n" 
+#>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 "\n// jsDrawChart\nfunction drawChartMotionChartID18df185cd3ba() {\nvar data = gvisDataMotionChartID18df185cd3ba();\nvar options = {};\noptions[\"width\"] = 600;\noptions[\"height\"] = 500;\noptions[\"state\"] = \"\";\n\n\n    var chart = new google.visualization.MotionChart(\n    document.getElementById('MotionChartID18df185cd3ba')\n    );\n    chart.draw(data,options);\n    \n\n}\n  \n" 
 #>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          jsDisplayChart 
-#> "\n// jsDisplayChart\n(function() {\nvar pkgs = window.__gvisPackages = window.__gvisPackages || [];\nvar callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];\nvar chartid = \"motionchart\";\n  \n// Manually see if chartid is in pkgs (not all browsers support Array.indexOf)\nvar i, newPackage = true;\nfor (i = 0; newPackage && i < pkgs.length; i++) {\nif (pkgs[i] === chartid)\nnewPackage = false;\n}\nif (newPackage)\n  pkgs.push(chartid);\n  \n// Add the drawChart function to the global list of callbacks\ncallbacks.push(drawChartMotionChartID19496ab00671);\n})();\nfunction displayChartMotionChartID19496ab00671() {\n  var pkgs = window.__gvisPackages = window.__gvisPackages || [];\n  var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];\n  window.clearTimeout(window.__gvisLoad);\n  // The timeout is set to 100 because otherwise the container div we are\n  // targeting might not be part of the document yet\n  window.__gvisLoad = setTimeout(function() {\n  var pkgCount = pkgs.length;\n  google.load(\"visualization\", \"1\", { packages:pkgs, callback: function() {\n  if (pkgCount != pkgs.length) {\n  // Race condition where another setTimeout call snuck in after us; if\n  // that call added a package, we must not shift its callback\n  return;\n}\nwhile (callbacks.length > 0)\ncallbacks.shift()();\n} });\n}, 100);\n}\n" 
+#> "\n// jsDisplayChart\n(function() {\nvar pkgs = window.__gvisPackages = window.__gvisPackages || [];\nvar callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];\nvar chartid = \"motionchart\";\n  \n// Manually see if chartid is in pkgs (not all browsers support Array.indexOf)\nvar i, newPackage = true;\nfor (i = 0; newPackage && i < pkgs.length; i++) {\nif (pkgs[i] === chartid)\nnewPackage = false;\n}\nif (newPackage)\n  pkgs.push(chartid);\n  \n// Add the drawChart function to the global list of callbacks\ncallbacks.push(drawChartMotionChartID18df185cd3ba);\n})();\nfunction displayChartMotionChartID18df185cd3ba() {\n  var pkgs = window.__gvisPackages = window.__gvisPackages || [];\n  var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];\n  window.clearTimeout(window.__gvisLoad);\n  // The timeout is set to 100 because otherwise the container div we are\n  // targeting might not be part of the document yet\n  window.__gvisLoad = setTimeout(function() {\n  var pkgCount = pkgs.length;\n  google.load(\"visualization\", \"1\", { packages:pkgs, callback: function() {\n  if (pkgCount != pkgs.length) {\n  // Race condition where another setTimeout call snuck in after us; if\n  // that call added a package, we must not shift its callback\n  return;\n}\nwhile (callbacks.length > 0)\ncallbacks.shift()();\n} });\n}, 100);\n}\n" 
 #>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                jsFooter 
 #>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            "\n// jsFooter\n</script>\n" 
 #>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 jsChart 
-#>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                "\n<!-- jsChart -->  \n<script type=\"text/javascript\" src=\"https://www.google.com/jsapi?callback=displayChartMotionChartID19496ab00671\"></script>\n" 
+#>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                "\n<!-- jsChart -->  \n<script type=\"text/javascript\" src=\"https://www.google.com/jsapi?callback=displayChartMotionChartID18df185cd3ba\"></script>\n" 
 #>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                divChart 
-#>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      "\n<!-- divChart -->\n  \n<div id=\"MotionChartID19496ab00671\" \n  style=\"width: 600; height: 500;\">\n</div>\n" 
+#>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      "\n<!-- divChart -->\n  \n<div id=\"MotionChartID18df185cd3ba\" \n  style=\"width: 600; height: 500;\">\n</div>\n" 
 
 ## wrap it in cat and it becomes more readable,
 cat(unlist(M$html$chart))
 #> <!-- MotionChart generated in R 4.6.2 by googleVis 0.7.4 package -->
-#> <!-- Sat Dec 26 21:05:07 2026 -->
+#> <!-- Sat Dec 26 21:13:51 2026 -->
 #> 
 #> 
 #> <!-- jsHeader -->
 #> <script type="text/javascript">
 #>  
 #> // jsData 
-#> function gvisDataMotionChartID19496ab00671 () {
+#> function gvisDataMotionChartID18df185cd3ba () {
 #> var data = new google.visualization.DataTable();
 #> var datajson =
 #> [
@@ -526,8 +526,8 @@ cat(unlist(M$html$chart))
 #> }
 #>  
 #> // jsDrawChart
-#> function drawChartMotionChartID19496ab00671() {
-#> var data = gvisDataMotionChartID19496ab00671();
+#> function drawChartMotionChartID18df185cd3ba() {
+#> var data = gvisDataMotionChartID18df185cd3ba();
 #> var options = {};
 #> options["width"] = 600;
 #> options["height"] = 500;
@@ -535,7 +535,7 @@ cat(unlist(M$html$chart))
 #> 
 #> 
 #>     var chart = new google.visualization.MotionChart(
-#>     document.getElementById('MotionChartID19496ab00671')
+#>     document.getElementById('MotionChartID18df185cd3ba')
 #>     );
 #>     chart.draw(data,options);
 #>     
@@ -559,9 +559,9 @@ cat(unlist(M$html$chart))
 #>   pkgs.push(chartid);
 #>   
 #> // Add the drawChart function to the global list of callbacks
-#> callbacks.push(drawChartMotionChartID19496ab00671);
+#> callbacks.push(drawChartMotionChartID18df185cd3ba);
 #> })();
-#> function displayChartMotionChartID19496ab00671() {
+#> function displayChartMotionChartID18df185cd3ba() {
 #>   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
 #>   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
 #>   window.clearTimeout(window.__gvisLoad);
@@ -585,25 +585,25 @@ cat(unlist(M$html$chart))
 #> </script>
 #>  
 #> <!-- jsChart -->  
-#> <script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartMotionChartID19496ab00671"></script>
+#> <script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartMotionChartID18df185cd3ba"></script>
 #>  
 #> <!-- divChart -->
 #>   
-#> <div id="MotionChartID19496ab00671" 
+#> <div id="MotionChartID18df185cd3ba" 
 #>   style="width: 600; height: 500;">
 #> </div>
 
 ## or use the print function.
 print(M, tag="chart")
 #> <!-- MotionChart generated in R 4.6.2 by googleVis 0.7.4 package -->
-#> <!-- Sat Dec 26 21:05:07 2026 -->
+#> <!-- Sat Dec 26 21:13:51 2026 -->
 #> 
 #> 
 #> <!-- jsHeader -->
 #> <script type="text/javascript">
 #>  
 #> // jsData 
-#> function gvisDataMotionChartID19496ab00671 () {
+#> function gvisDataMotionChartID18df185cd3ba () {
 #> var data = new google.visualization.DataTable();
 #> var datajson =
 #> [
@@ -701,8 +701,8 @@ print(M, tag="chart")
 #> }
 #>  
 #> // jsDrawChart
-#> function drawChartMotionChartID19496ab00671() {
-#> var data = gvisDataMotionChartID19496ab00671();
+#> function drawChartMotionChartID18df185cd3ba() {
+#> var data = gvisDataMotionChartID18df185cd3ba();
 #> var options = {};
 #> options["width"] = 600;
 #> options["height"] = 500;
@@ -710,7 +710,7 @@ print(M, tag="chart")
 #> 
 #> 
 #>     var chart = new google.visualization.MotionChart(
-#>     document.getElementById('MotionChartID19496ab00671')
+#>     document.getElementById('MotionChartID18df185cd3ba')
 #>     );
 #>     chart.draw(data,options);
 #>     
@@ -734,9 +734,9 @@ print(M, tag="chart")
 #>   pkgs.push(chartid);
 #>   
 #> // Add the drawChart function to the global list of callbacks
-#> callbacks.push(drawChartMotionChartID19496ab00671);
+#> callbacks.push(drawChartMotionChartID18df185cd3ba);
 #> })();
-#> function displayChartMotionChartID19496ab00671() {
+#> function displayChartMotionChartID18df185cd3ba() {
 #>   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
 #>   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
 #>   window.clearTimeout(window.__gvisLoad);
@@ -760,11 +760,11 @@ print(M, tag="chart")
 #> </script>
 #>  
 #> <!-- jsChart -->  
-#> <script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartMotionChartID19496ab00671"></script>
+#> <script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartMotionChartID18df185cd3ba"></script>
 #>  
 #> <!-- divChart -->
 #>   
-#> <div id="MotionChartID19496ab00671" 
+#> <div id="MotionChartID18df185cd3ba" 
 #>   style="width: 600; height: 500;">
 #> </div>
 
@@ -772,7 +772,7 @@ print(M, tag="chart")
 print(M, tag="jsData")
 #> 
 #> // jsData 
-#> function gvisDataMotionChartID19496ab00671 () {
+#> function gvisDataMotionChartID18df185cd3ba () {
 #> var data = new google.visualization.DataTable();
 #> var datajson =
 #> [
