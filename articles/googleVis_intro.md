@@ -272,7 +272,7 @@ below.
 
     ## List of 3
     ##  $ type   : chr "GeoChart"
-    ##  $ chartid: chr "GeoChartID1c5969d5af1d"
+    ##  $ chartid: chr "GeoChartID1c563bee9d2"
     ##  $ html   :List of 4
     ##   ..$ header : chr "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 
     ##   ..$ chart  : Named chr [1:7] "<!-- GeoChart generated in R 4.6.2
@@ -296,7 +296,7 @@ gchart$type
 gchart$chartid
 ```
 
-    ## [1] "GeoChartID1c5969d5af1d"
+    ## [1] "GeoChartID1c563bee9d2"
 
 The html output is a list with header, chart, caption and footer. This
 allows the user to extract only certain parts of the page, or to create
@@ -314,7 +314,7 @@ print(gchart, tag='header')
     ##   "https://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
     ## <html xmlns="https://www.w3.org/1999/xhtml">
     ## <head>
-    ## <title>GeoChartID1c5969d5af1d</title>
+    ## <title>GeoChartID1c563bee9d2</title>
     ## <meta http-equiv="content-type" content="text/html;charset=utf-8" />
     ## <style type="text/css">
     ## body {
@@ -358,14 +358,14 @@ print(gchart, tag='chart')  ## or cat(gchart$html$chart)
 ```
 
     ## <!-- GeoChart generated in R 4.6.2 by googleVis 0.7.3 package -->
-    ## <!-- Sat Dec 26 20:23:46 2026 -->
+    ## <!-- Sat Dec 26 20:40:44 2026 -->
     ## 
     ## 
     ## <!-- jsHeader -->
     ## <script type="text/javascript">
     ##  
     ## // jsData 
-    ## function gvisDataGeoChartID1c5969d5af1d () {
+    ## function gvisDataGeoChartID1c563bee9d2 () {
     ## var data = new google.visualization.DataTable();
     ## var datajson =
     ## [
@@ -417,8 +417,8 @@ print(gchart, tag='chart')  ## or cat(gchart$html$chart)
     ## }
     ##  
     ## // jsDrawChart
-    ## function drawChartGeoChartID1c5969d5af1d() {
-    ## var data = gvisDataGeoChartID1c5969d5af1d();
+    ## function drawChartGeoChartID1c563bee9d2() {
+    ## var data = gvisDataGeoChartID1c563bee9d2();
     ## var options = {};
     ## options["width"] = 400;
     ## options["height"] = 200;
@@ -426,7 +426,7 @@ print(gchart, tag='chart')  ## or cat(gchart$html$chart)
     ## 
     ## 
     ##     var chart = new google.visualization.GeoChart(
-    ##     document.getElementById('GeoChartID1c5969d5af1d')
+    ##     document.getElementById('GeoChartID1c563bee9d2')
     ##     );
     ##     chart.draw(data,options);
     ##     
@@ -450,9 +450,9 @@ print(gchart, tag='chart')  ## or cat(gchart$html$chart)
     ##   pkgs.push(chartid);
     ##   
     ## // Add the drawChart function to the global list of callbacks
-    ## callbacks.push(drawChartGeoChartID1c5969d5af1d);
+    ## callbacks.push(drawChartGeoChartID1c563bee9d2);
     ## })();
-    ## function displayChartGeoChartID1c5969d5af1d() {
+    ## function displayChartGeoChartID1c563bee9d2() {
     ##   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
     ##   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
     ##   window.clearTimeout(window.__gvisLoad);
@@ -476,11 +476,11 @@ print(gchart, tag='chart')  ## or cat(gchart$html$chart)
     ## </script>
     ##  
     ## <!-- jsChart -->  
-    ## <script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGeoChartID1c5969d5af1d"></script>
+    ## <script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGeoChartID1c563bee9d2"></script>
     ##  
     ## <!-- divChart -->
     ##   
-    ## <div id="GeoChartID1c5969d5af1d" 
+    ## <div id="GeoChartID1c563bee9d2" 
     ##   style="width: 400; height: 200;">
     ## </div>
 
