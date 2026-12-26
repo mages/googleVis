@@ -555,13 +555,20 @@ gvisOptions <- function(options=list(gvis=list(width = 600, height=500))){
     if(! (x %in% c("width", "height") & 
             ! is.numeric(type.convert(gsub("px","", options[[x]]), as.is = TRUE))) 
   ){
-      paste("options[\"", x,"\"] = ",
-            ifelse(any(checkSquareCurlBracketOps(options[[x]])),
-                   paste(options[[x]], collapse="\n"),
-                   #paste0( toJsonSONvec(options[[x]]), collapse="\n") 
-                   paste0( toJSON(unbox(options[[x]])), collapse="\n")  
-            ),
-            ";",sep="" )      
+      val <- options[[x]]
+      val_na <- if (class(val)[1] %in% c("Date", "POSIXct", "POSIXlt")) is.na(val) else logical(0)
+      rhs <- if (any(checkSquareCurlBracketOps(val))) {
+        paste(val, collapse="\n")
+      } else if (length(val_na) == 1L) {
+        if (val_na) {
+          "null"
+        } else {
+          paste0(toJSON(val), collapse="\n")
+        }
+      } else {
+        paste0(toJSON(unbox(val)), collapse="\n")
+      }
+      paste("options[\"", x,"\"] = ", rhs, ";", sep="")      
       
       
     }
