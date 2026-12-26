@@ -29,5 +29,5 @@ with R. The R Journal, 3(2):40-44, December 2011.
       number = {2},
       pages = {40--44},
       month = {December},
-      url = {https://journal.r-project.org/archive/2011-2/RJournal_2011-2_Gesmann+de~Castillo.pdf},
+      url = {https://journal.r-project.org/articles/RJ-2011-017/},
     }

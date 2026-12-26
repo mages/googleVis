@@ -28,7 +28,7 @@ package.
 - Google Terms of Use: <https://developers.google.com/terms/>
 
 - Google Maps API Terms of Service:
-  <https://cloud.google.com/maps-platform/terms/>
+  <https://cloud.google.com/maps-platform/terms>
 
 ## Examples
 

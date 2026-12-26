@@ -55,11 +55,11 @@ gdgt <- createGoogleGadget(M)
 cat(gdgt)
 #> <?xml version="1.0" encoding="UTF-8" ?> 
 #> <Module>
-#>   <ModulePrefs title="MotionChartID1862633eacc4" />
+#>   <ModulePrefs title="MotionChartID19497afd2f63" />
 #>   <Content type="html">
 #>   <![CDATA[ 
 #>    <!-- MotionChart generated in R 4.6.2 by googleVis 0.7.4 package -->
-#> <!-- Sat Dec 26 20:44:49 2026 -->
+#> <!-- Sat Dec 26 21:04:59 2026 -->
 #> 
 #> 
 #> <!-- jsHeader -->
@@ -67,7 +67,7 @@ cat(gdgt)
 #> 
 #> 
 #> // jsData 
-#> function gvisDataMotionChartID1862633eacc4 () {
+#> function gvisDataMotionChartID19497afd2f63 () {
 #> var data = new google.visualization.DataTable();
 #> var datajson =
 #> [
@@ -166,8 +166,8 @@ cat(gdgt)
 #> 
 #> 
 #> // jsDrawChart
-#> function drawChartMotionChartID1862633eacc4() {
-#> var data = gvisDataMotionChartID1862633eacc4();
+#> function drawChartMotionChartID19497afd2f63() {
+#> var data = gvisDataMotionChartID19497afd2f63();
 #> var options = {};
 #> options["width"] = 600;
 #> options["height"] = 500;
@@ -175,7 +175,7 @@ cat(gdgt)
 #> 
 #> 
 #>     var chart = new google.visualization.MotionChart(
-#>     document.getElementById('MotionChartID1862633eacc4')
+#>     document.getElementById('MotionChartID19497afd2f63')
 #>     );
 #>     chart.draw(data,options);
 #>     
@@ -200,9 +200,9 @@ cat(gdgt)
 #>   pkgs.push(chartid);
 #>   
 #> // Add the drawChart function to the global list of callbacks
-#> callbacks.push(drawChartMotionChartID1862633eacc4);
+#> callbacks.push(drawChartMotionChartID19497afd2f63);
 #> })();
-#> function displayChartMotionChartID1862633eacc4() {
+#> function displayChartMotionChartID19497afd2f63() {
 #>   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
 #>   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
 #>   window.clearTimeout(window.__gvisLoad);
@@ -228,12 +228,12 @@ cat(gdgt)
 #> 
 #> 
 #> <!-- jsChart -->  
-#> <script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartMotionChartID1862633eacc4"></script>
+#> <script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartMotionChartID19497afd2f63"></script>
 #> 
 #> 
 #> <!-- divChart -->
 #>   
-#> <div id="MotionChartID1862633eacc4" 
+#> <div id="MotionChartID19497afd2f63" 
 #>   style="width: 600; height: 500;">
 #> </div>
 #> 

@@ -268,7 +268,7 @@ below.
 
     ## List of 3
     ##  $ type   : chr "GeoChart"
-    ##  $ chartid: chr "GeoChartID1b215752b2c2"
+    ##  $ chartid: chr "GeoChartID1c0a350bc26"
     ##  $ html   :List of 4
     ##   ..$ header : chr "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 
     ##   ..$ chart  : Named chr [1:7] "<!-- GeoChart generated in R 4.6.2
@@ -292,7 +292,7 @@ gchart$type
 gchart$chartid
 ```
 
-    ## [1] "GeoChartID1b215752b2c2"
+    ## [1] "GeoChartID1c0a350bc26"
 
 The HTML output is a list containing `header`, `chart`, `caption` and
 `footer`. This allows the user to extract only certain parts of the page
@@ -310,7 +310,7 @@ print(gchart, tag='header')
     ##   "https://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
     ## <html xmlns="https://www.w3.org/1999/xhtml">
     ## <head>
-    ## <title>GeoChartID1b215752b2c2</title>
+    ## <title>GeoChartID1c0a350bc26</title>
     ## <meta http-equiv="content-type" content="text/html;charset=utf-8" />
     ## <style type="text/css">
     ## body {
@@ -354,14 +354,14 @@ print(gchart, tag='chart')  ## or cat(gchart$html$chart)
 ```
 
     ## <!-- GeoChart generated in R 4.6.2 by googleVis 0.7.4 package -->
-    ## <!-- Sat Dec 26 20:45:02 2026 -->
+    ## <!-- Sat Dec 26 21:05:20 2026 -->
     ## 
     ## 
     ## <!-- jsHeader -->
     ## <script type="text/javascript">
     ##  
     ## // jsData 
-    ## function gvisDataGeoChartID1b215752b2c2 () {
+    ## function gvisDataGeoChartID1c0a350bc26 () {
     ## var data = new google.visualization.DataTable();
     ## var datajson =
     ## [
@@ -413,8 +413,8 @@ print(gchart, tag='chart')  ## or cat(gchart$html$chart)
     ## }
     ##  
     ## // jsDrawChart
-    ## function drawChartGeoChartID1b215752b2c2() {
-    ## var data = gvisDataGeoChartID1b215752b2c2();
+    ## function drawChartGeoChartID1c0a350bc26() {
+    ## var data = gvisDataGeoChartID1c0a350bc26();
     ## var options = {};
     ## options["width"] = 400;
     ## options["height"] = 200;
@@ -422,7 +422,7 @@ print(gchart, tag='chart')  ## or cat(gchart$html$chart)
     ## 
     ## 
     ##     var chart = new google.visualization.GeoChart(
-    ##     document.getElementById('GeoChartID1b215752b2c2')
+    ##     document.getElementById('GeoChartID1c0a350bc26')
     ##     );
     ##     chart.draw(data,options);
     ##     
@@ -446,9 +446,9 @@ print(gchart, tag='chart')  ## or cat(gchart$html$chart)
     ##   pkgs.push(chartid);
     ##   
     ## // Add the drawChart function to the global list of callbacks
-    ## callbacks.push(drawChartGeoChartID1b215752b2c2);
+    ## callbacks.push(drawChartGeoChartID1c0a350bc26);
     ## })();
-    ## function displayChartGeoChartID1b215752b2c2() {
+    ## function displayChartGeoChartID1c0a350bc26() {
     ##   var pkgs = window.__gvisPackages = window.__gvisPackages || [];
     ##   var callbacks = window.__gvisCallbacks = window.__gvisCallbacks || [];
     ##   window.clearTimeout(window.__gvisLoad);
@@ -472,11 +472,11 @@ print(gchart, tag='chart')  ## or cat(gchart$html$chart)
     ## </script>
     ##  
     ## <!-- jsChart -->  
-    ## <script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGeoChartID1b215752b2c2"></script>
+    ## <script type="text/javascript" src="https://www.google.com/jsapi?callback=displayChartGeoChartID1c0a350bc26"></script>
     ##  
     ## <!-- divChart -->
     ##   
-    ## <div id="GeoChartID1b215752b2c2" 
+    ## <div id="GeoChartID1c0a350bc26" 
     ##   style="width: 400; height: 200;">
     ## </div>
 
@@ -1290,7 +1290,7 @@ citation("googleVis")
     ##     number = {2},
     ##     pages = {40--44},
     ##     month = {December},
-    ##     url = {https://journal.r-project.org/archive/2011-2/RJournal_2011-2_Gesmann+de~Castillo.pdf},
+    ##     url = {https://journal.r-project.org/articles/RJ-2011-017/},
     ##   }
 
 ## References
@@ -1303,7 +1303,7 @@ Foundation, Gapminder. 2010. *Gapminder*.
 
 Gesmann, Markus, and Diego de Castillo. 2011. “Using the Google
 Visualisation API with R.” *The R Journal* 3 (2): 40–44.
-<https://journal.r-project.org/archive/2011-2/RJournal_2011-2_Gesmann+de~Castillo.pdf>.
+<https://journal.r-project.org/articles/RJ-2011-017/>.
 
 Gesmann, Markus, and Diego de Castillo. 2013. *googleVis Tutorial*.
 useR! 2013, University of Castilla-La Mancha, Albacete, Spain.
